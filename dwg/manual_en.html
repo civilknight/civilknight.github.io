@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>CivilKnightDWG User Manual (summary)</title><style>body{font-family:"Segoe UI","Malgun Gothic",sans-serif;max-width:980px;margin:24px auto;padding:0 16px;line-height:1.6;color:#222}h1,h2,h3{color:#123}h2{border-bottom:1px solid #ccd;padding-bottom:4px;margin-top:34px}table{border-collapse:collapse;margin:10px 0;width:100%}th,td{border:1px solid #bbc;padding:5px 9px;text-align:left;vertical-align:top}th{background:#eef2f8}code{background:#f2f4f7;padding:1px 4px;border-radius:3px;font-family:Consolas,monospace;font-size:.92em}pre{background:#f2f4f7;padding:10px;overflow:auto}blockquote{border-left:5px solid #c0392b;background:#fdf1ef;margin:14px 0;padding:8px 14px}</style></head><body>
+<h1>CivilKnightDWG User Manual (summary)</h1>
+<blockquote><strong>Note</strong> — When exchanging data with DWG/DXF/IFC and other formats, some information may be approximated or lost. Check drawings and dimensions yourself before using them for design, construction or fabrication. AutoCAD, DWG and Revit are trademarks of Autodesk, Inc.; this program is not affiliated with Autodesk.</blockquote>
+<h2>1. What it is</h2>
+<p>CivilKnightDWG is a free Windows CAD program to open, draw, edit and save DWG/DXF drawings. It follows AutoCAD command names, aliases and command-line flow.</p>
+<ul>
+<li>DWG (R13-2018) / DXF read and write, Korean text preserved</li>
+<li>2D drawing, editing, text, dimensions, hatches, blocks with attributes, external references (XREF), images</li>
+<li>3D solids: EXTRUDE, REVOLVE, SWEEP, SLICE, <strong>SECTION (2D section drawings)</strong>, STL/OBJ export</li>
+<li>3D orbit, hidden-line and shaded views</li>
+<li>IFC4 and Revit exchange (.ckx.json), CKM/MCT import</li>
+<li>AI tab (edit the drawing in natural language) and the <strong>AI Command Studio</strong> (save command sequences as examples/macros)</li>
+</ul>
+<p><strong>Requirements</strong>: Windows 10/11 64-bit, .NET 8 Desktop Runtime (x64).</p>
+<h2>2. Basics</h2>
+<ul>
+<li>Type a command (<code>LINE</code> or alias <code>L</code>) and press Enter; typing anywhere goes to the command line. Enter/Space on an empty line repeats the last command; Esc cancels.</li>
+<li>Points: <code>100,200</code>, <code>@50,0</code>, <code>@100&lt;30</code>. Shift+right-click opens the object snap menu.</li>
+<li>Tangent (T): hover anywhere on a circle/arc. With a base point you get the tangent point from it; as the first point it is a *deferred tangent* (resolved from the next point you pick or type); two tangents in a row give the common tangent of two circles.</li>
+<li>Object snap settings (O) — also <code>OSNAP</code>/<code>OS</code>/<code>DS</code>, Tools &gt; 객체 스냅 설정..., or right-click OSNAP on the status bar: choose running snap modes, OSNAP on/off (F3) and aperture size. In scripts: <code>OSNAP END,MID,TAN</code>.</li>
+<li>One command = one Undo step (<code>U</code>, <code>REDO</code>).</li>
+</ul>
+<h2>3. Text</h2>
+<ul>
+<li><strong>TEXT</strong>: single-line text; type lines, finish with an empty Enter.</li>
+<li><strong>MTEXT</strong>: first corner, opposite corner (options <code>H</code> height, <code>J</code> justification, <code>R</code> rotation, <code>S</code> style, <code>L</code> line spacing, <code>W</code> width), then the <strong>text editor window</strong> opens (multi-line, style, height, 9 justifications, line spacing; Ctrl+Enter = OK). Values changed in the editor are recorded as options so scripts reproduce the same text.</li>
+</ul>
+<h2>4. Blocks and INSERT</h2>
+<ul>
+<li><strong>BLOCK</strong> (with ATTDEF attributes) and <strong>INSERT</strong>: the <strong>Insert dialog</strong> shows the block list with preview, [Browse] to insert another DWG/DXF as a block, scale, rotation (or specify on screen) and Explode. You then pick only the insertion point. The values are recorded as <code>INSERT name point xscale yscale rotation</code> (<code>*name</code> = exploded).</li>
+</ul>
+<h2>5. 3D solids and sections</h2>
+<p>EXTRUDE (inner closed shapes become holes), REVOLVE, SWEEP, SLICE (3 points / 2 points + Enter = vertical plane / XY, YZ, ZX; keep side or Both), SECTION (2D section drawing with outline, hatch, title &quot;단면 A-A&quot; and a section line on the plan; or Region), STLOUT/OBJOUT. Solids saved to DWG appear as 3DFACE blocks in AutoCAD and are restored as solids when reopened in CivilKnightDWG. UNION/SUBTRACT are not available yet.</p>
+<h2>6. Scripts, macros, AI</h2>
+<ul>
+<li>Scripts (.scr): Tools &gt; Run script. Space/newline = Enter, <code>&quot;&quot;</code> = empty Enter, <code>;</code> comment.</li>
+<li>AI Command Studio (F12): edit command nodes, parameters <code>${name}</code>, expressions <code>=expr</code>, preview on a blank drawing, import <code>.scr</code>.</li>
+<li>Capture from CAD: press [● CAD 작업 입력] in the Studio, then draw or edit in the main window; each finished command (with clicked points, typed values and picked objects) is added to the Command Flow right away. UNDO in CAD removes the last step; press [■ 입력 멈춤] to stop. View commands (ZOOM/PAN …) are not captured.</li>
+<li>AI: authenticate with <code>ant auth login</code> or <code>ANTHROPIC_API_KEY</code>. Your request and the drawing information needed for it are sent to Anthropic (see the privacy policy). Usage is billed to your Anthropic account.</li>
+</ul>
+<h2>7. Examples</h2>
+<p>The <code>Examples</code> folder holds <code>.scr</code> (commands) + <code>.dwg</code> (result) + <code>.png</code> (preview): basic shapes, text and dimensions, blocks and hatches, 3D extrude and sections, an external reference pair.</p>
+<h2>Appendix</h2>
+<p><code>명령_레퍼런스.md</code> lists every command with aliases and script syntax (regenerate with <code>CivilKnightDWG.exe --commandref &lt;file&gt;</code>).</p>
+</body></html>

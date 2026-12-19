@@ -1,0 +1,130 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>CivilKnightDWG 사용설명서</title><style>body{font-family:"Segoe UI","Malgun Gothic",sans-serif;max-width:980px;margin:24px auto;padding:0 16px;line-height:1.6;color:#222}h1,h2,h3{color:#123}h2{border-bottom:1px solid #ccd;padding-bottom:4px;margin-top:34px}table{border-collapse:collapse;margin:10px 0;width:100%}th,td{border:1px solid #bbc;padding:5px 9px;text-align:left;vertical-align:top}th{background:#eef2f8}code{background:#f2f4f7;padding:1px 4px;border-radius:3px;font-family:Consolas,monospace;font-size:.92em}pre{background:#f2f4f7;padding:10px;overflow:auto}blockquote{border-left:5px solid #c0392b;background:#fdf1ef;margin:14px 0;padding:8px 14px}</style></head><body>
+<h1>CivilKnightDWG 사용설명서</h1>
+<blockquote><strong>주의</strong> — DWG/DXF/IFC 등 다른 형식과 주고받을 때 일부 정보가 근사되거나 빠질 수 있습니다. 설계&#183;시공&#183;제작에 쓰기 전에 도면과 치수를 직접 확인하세요. AutoCAD, DWG, Revit 은 Autodesk, Inc. 의 상표이며 이 프로그램은 Autodesk 와 관련이 없습니다.</blockquote>
+<h2>1. 소개</h2>
+<p>CivilKnightDWG 는 DWG/DXF 도면을 열고, 그리고, 고치고, 저장하는 Windows 용 무료 CAD 입니다. AutoCAD 와 같은 명령 이름&#183;별칭&#183;명령줄 흐름을 따르므로 AutoCAD 사용자는 바로 쓸 수 있습니다.</p>
+<ul>
+<li>DWG(R13~2018)&#183;DXF 읽기/쓰기, 한글 레이어&#183;문자 보존</li>
+<li>2D 그리기&#183;수정&#183;문자&#183;치수&#183;해치&#183;블록(속성)&#183;외부 참조(XREF)&#183;이미지</li>
+<li>3D 솔리드: 돌출(EXTRUDE)&#183;회전(REVOLVE)&#183;스윕(SWEEP), 자르기(SLICE), <strong>단면도(SECTION)</strong>, STL/OBJ 내보내기</li>
+<li>3D 궤도 보기, 숨은선/음영 보기</li>
+<li>IFC4&#183;Revit 교환(.ckx.json), CKM/MCT 가져오기</li>
+<li>AI 탭(자연어로 도면 편집)과 <strong>AI 명령어 스튜디오</strong>(명령 묶음을 예제&#183;매크로로 저장)</li>
+</ul>
+<p><strong>필요 환경</strong>: Windows 10/11 64비트, .NET 8 Desktop Runtime(x64). 설치 프로그램이 없으면 알려 줍니다.</p>
+<h2>2. 화면 구성</h2>
+<table><tr><th>영역</th><th>설명</th></tr>
+<tr><td>메뉴/도구 막대</td><td>File, Edit, Draw, 3D, Modify, Block, Annotate, Layer, Tools, AI, Output, Window. 현재 레이어&#183;치수 스타일&#183;문자 스타일&#183;글꼴</td></tr>
+<tr><td>Flow (왼쪽)</td><td>도면 구조(레이어, 객체 종류별, 블록, 스타일, 배치), 매크로 목록</td></tr>
+<tr><td>Workspace (가운데)</td><td>작업 창. 휠 = 확대/축소, 휠 끌기 = 이동, 더블클릭 = 객체 편집</td></tr>
+<tr><td>Property / Layer (오른쪽)</td><td>선택한 객체의 속성(바로 고치면 Undo 됨), 레이어 표</td></tr>
+<tr><td>Command / Output / Log / AI (아래)</td><td>명령줄과 기록, AI 탭</td></tr>
+<tr><td>상태 줄</td><td>좌표, 보기 상태, ORTHO / OSNAP / GRID / LWT</td></tr>
+</table>
+<p>창은 탭을 끌어 분리하거나 다른 영역에 붙일 수 있습니다(Window 메뉴에서 배치 초기화).</p>
+<h2>3. 기본 조작</h2>
+<ul>
+<li><strong>명령 입력</strong>: 명령줄에 <code>LINE</code> 또는 별칭 <code>L</code> 을 치고 Enter. 어느 창에 포커스가 있든 글자를 치면 명령줄로 들어갑니다.</li>
+<li><strong>Enter / 스페이스바</strong>: 입력 확정. 빈 명령줄에서 누르면 <strong>이전 명령 반복</strong>.</li>
+<li><strong>Esc</strong>: 명령 취소, 선택 해제.</li>
+<li><strong>선택</strong>: 클릭, 왼쪽→오른쪽 끌기 = 창 선택(완전히 들어간 것), 오른쪽→왼쪽 = 걸치기 선택. Shift+클릭 = 선택에서 빼기.</li>
+<li><strong>오른쪽 클릭</strong>: 명령 메뉴(AutoCAD 순서). <strong>Shift+오른쪽 클릭</strong>: 객체 스냅 메뉴(끝점&#183;중간점&#183;중심&#183;교차점&#183;FROM&#183;M2P&#183;.X 등).</li>
+<li><strong>접점(T)</strong>: 원&#183;호 위 아무 데나 커서를 대면 됩니다. 기준점이 있으면 기준점에서 그은 접선의 접점, 첫 점이면 <strong>지연된 접점</strong>(다음 점을 찍거나 좌표를 치면 그 점에서 원에 접하는 점이 첫 점이 됨). 두 원에 연달아 접점을 쓰면 두 원의 공통 접선.</li>
+<li><strong>객체 스냅 설정(O)</strong> (또는 <code>OSNAP</code>/<code>OS</code>/<code>DS</code>, Tools &gt; 객체 스냅 설정..., 상태줄 OSNAP 오른쪽 클릭): 늘 켜 둘 스냅 모드&#183;객체 스냅 켜기(F3)&#183;조준창 크기를 정하는 창. 스크립트에서는 <code>OSNAP END,MID,TAN</code> 처럼 씁니다.</li>
+<li><strong>점 입력</strong>: <code>100,200</code>(절대), <code>@50,0</code>(상대), <code>@100&lt;30</code>(극좌표), 방향을 가리킨 채 거리만 입력.</li>
+<li><strong>Undo/Redo</strong>: <code>U</code>/<code>UNDO</code>, <code>REDO</code>(Ctrl+Z / Ctrl+Y). 명령 하나 = 한 단계.</li>
+<li><strong>단축키/별칭</strong>: Tools &gt; 단축키 설정. AutoCAD 의 acad.pgp 별칭 텍스트를 가져올 수 있습니다.</li>
+</ul>
+<h2>4. 그리기와 수정</h2>
+<p>자주 쓰는 명령(전체는 <code>명령_레퍼런스.md</code>):</p>
+<table><tr><th>분류</th><th>명령</th></tr>
+<tr><td>그리기</td><td>LINE(L), PLINE(PL), CIRCLE(C), ARC(A), RECTANG(REC), POLYGON, ELLIPSE, SPLINE, XLINE, RAY, HATCH(H), POINT</td></tr>
+<tr><td>수정</td><td>MOVE(M), COPY(CO), ROTATE(RO), SCALE(SC), MIRROR(MI), OFFSET(O), TRIM(TR), EXTEND(EX), FILLET(F), EXPLODE(X), ERASE(E), ARRAY</td></tr>
+<tr><td>조회</td><td>DIST, AREA, ID, LIST</td></tr>
+<tr><td>정리</td><td>PURGE(정리 대화상자), MATCHPROP, 유사 객체 선택</td></tr>
+</table>
+<p>TRIM/EXTEND 는 AutoCAD 의 빠른 모드처럼 바로 클릭한 조각을 자르거나 늘립니다.</p>
+<h2>5. 문자 — TEXT / MTEXT</h2>
+<ul>
+<li><strong>TEXT(DT)</strong>: 한 줄 문자. 시작점&#183;높이&#183;회전 후 내용을 치고 Enter, 다음 줄을 계속 치고 빈 줄 Enter 로 끝냅니다.</li>
+<li><strong>MTEXT(MT, T)</strong>: 여러 줄 문자. 첫 구석 → 반대 구석(그 사이에 <code>H</code> 높이, <code>J</code> 자리맞춤, <code>R</code> 회전, <code>S</code> 스타일, <code>L</code> 줄 간격, <code>W</code> 폭 옵션) → <strong>문자 편집 창</strong>이 열립니다.</li>
+<li>편집 창: 여러 줄 입력, 스타일&#183;높이&#183;자리맞춤(9가지)&#183;줄 간격. <strong>Ctrl+Enter = 확인</strong>, Esc = 취소.</li>
+<li>자리맞춤에 따라 상자의 해당 점(예: 가운데 MC 면 상자 가운데)이 삽입점이 됩니다.</li>
+<li>편집 창에서 바꾼 값은 명령 기록에 옵션(<code>H 5 J MC …</code>)으로 남아 스크립트&#183;스튜디오로 똑같이 재현됩니다.</li>
+<li>문자 더블클릭 = 편집. 글꼴은 TTF 와 SHX(대체 글꼴) 지원.</li>
+</ul>
+<h2>6. 치수</h2>
+<p>DIMLINEAR(DLI), DIMALIGNED, DIMRADIUS, DIMDIAMETER, DIMANGULAR, DIMCONTINUE, DIMBASELINE, 스마트 치수 DIM. 크기는 치수 스타일의 전체 축척(DIMSCALE)으로 정합니다: <code>SETVAR DIMSCALE 100</code> 은 현재 치수 스타일에 반영되어 같은 스타일의 치수가 모두 커집니다.</p>
+<h2>7. 블록과 삽입 — BLOCK / INSERT</h2>
+<ul>
+<li><strong>BLOCK(B)</strong>: 이름 → 기준점 → 객체 선택. ATTDEF 로 만든 속성 정의를 함께 넣으면 삽입할 때 값을 묻습니다.</li>
+<li><strong>INSERT(I)</strong>: <strong>삽입 창</strong>이 열립니다.</li>
+<li>블록 목록과 미리보기, [찾아보기]로 <strong>다른 DWG/DXF 파일을 블록으로</strong> 넣기(같은 파일을 다시 넣으면 정의를 재사용).</li>
+<li>축척(단일 축척/X&#183;Y), 회전, 각각 &#39;화면에서 지정&#39; 가능, <strong>분해</strong> 체크 시 블록을 풀어서 객체로 넣습니다.</li>
+<li>확인 후 삽입점만 화면에서 고르면 됩니다. 고른 값은 <code>INSERT 이름 점 X축척 Y축척 회전</code> 으로 기록됩니다(분해는 <code>*이름</code>).</li>
+<li>블록 안 속성값은 더블클릭으로 편집합니다.</li>
+</ul>
+<h2>8. 외부 참조(XREF)와 이미지</h2>
+<ul>
+<li><strong>XATTACH(XA)</strong>: DWG 를 외부 참조로 부착(Attach/Overlay, 상대/전체 경로). 원본의 레이어&#183;블록은 <code>원본|이름</code> 으로 딸려 옵니다.</li>
+<li><strong>IMAGEATTACH(IAT)</strong>: 이미지(PNG/JPG/BMP) 부착.</li>
+<li><strong>XREF(XR)</strong>: 외부 참조 관리자 — 다시 로드, 언로드, 분리, 결합, 경로 변경, 폴더 열기.</li>
+<li>도면에는 경로만 저장되므로 원본을 고친 뒤 다시 로드하면 반영됩니다.</li>
+</ul>
+<h2>9. 3D 솔리드와 단면도</h2>
+<table><tr><th>명령</th><th>하는 일</th></tr>
+<tr><td>EXTRUDE(EXT)</td><td>닫힌 도형(폴리선&#183;원&#183;타원&#183;스플라인&#183;해치)을 높이만큼 돌출. 바깥 도형 안의 닫힌 도형은 <strong>구멍</strong>. <code>D</code> 방향 두 점, <code>P</code> 경로</td></tr>
+<tr><td>REVOLVE(REV)</td><td>축(두 점 / 선 객체 / X&#183;Y&#183;Z) 둘레로 회전, 각도 지정</td></tr>
+<tr><td>SWEEP</td><td>단면을 경로(선&#183;폴리선&#183;호&#183;스플라인)를 따라 쓸기. 단면은 경로 시작에 수직으로 맞춤</td></tr>
+<tr><td>SLICE(SL)</td><td>평면(세 점 / 두 점 + Enter = 수직 평면 / XY&#183;YZ&#183;ZX)으로 자르기. 남길 쪽 점 또는 <code>B</code>(둘 다)</td></tr>
+<tr><td>SECTION(SEC)</td><td>평면으로 끊은 단면을 <strong>2D 단면도</strong>로(윤곽 &#39;단면&#39; + 해치 &#39;단면-해치&#39; + 제목 &quot;단면 A-A&quot;; 두 점 수직 평면이면 평면에 단면선&#183;보는 방향&#183;이름 표시). <code>Region</code> 은 제자리 3D 윤곽</td></tr>
+<tr><td>STLOUT / OBJOUT</td><td>3D 프린트&#183;다른 3D 프로그램용 내보내기</td></tr>
+</table>
+<ul>
+<li>솔리드는 Property 창에서 돌출 높이&#183;회전 각도를 바로 바꿀 수 있고 부피&#183;겉넓이를 보여 줍니다.</li>
+<li>3D 로 보기: View &gt; SW Isometric(또는 <code>VIEW SWiso</code>), 도구 막대 Orbit(궤도), 음영 <code>SHADE</code>, 숨은선 <code>HIDE</code>, 평면으로 <code>PLAN</code>.</li>
+<li>DWG 에 저장하면 AutoCAD 에서는 면(3DFACE) 블록으로 보이고, CivilKnightDWG 에서 다시 열면 솔리드(만든 방법)로 되살아납니다. IFC 로 내보내면 Revit 에서 형상으로 열립니다.</li>
+<li>한계: 솔리드끼리 합치기/빼기(UNION/SUBTRACT)는 아직 없습니다. 단면도에는 잘린 윤곽과 해치만 그립니다(너머 보이는 선 없음).</li>
+</ul>
+<h2>10. 파일과 출력</h2>
+<ul>
+<li>열기: DWG, DXF, IFC, CKM, MCT, .ckx.json. 저장: DWG 2018/2013/2010/2004, DXF 2018/2010/2000, IFC4.</li>
+<li>출력(Output 메뉴): 인쇄&#183;미리보기(범위/화면/창, 축척, 흑백), PNG/SVG 내보내기.</li>
+<li>자동 저장과 복구: 비정상 종료 뒤 다시 켜면 복구 창이 뜹니다(옵션에서 폴더&#183;간격 설정).</li>
+</ul>
+<h2>11. 스크립트&#183;매크로&#183;AI 명령어 스튜디오</h2>
+<ul>
+<li><strong>스크립트(.scr)</strong>: Tools &gt; 스크립트 실행. AutoCAD 스크립트처럼 공백&#183;줄바꿈이 Enter, <code>&quot;&quot;</code> 는 빈 Enter, <code>;</code> 뒤는 주석.</li>
+<li><strong>AI 명령어 스튜디오(F12)</strong>: 명령 노드를 순서대로 편집(끌어서 순서 변경, 메모, 사용 체크, 매개변수 <code>${이름}</code>, 계산식 <code>=식</code>)하고 오른쪽에서 빈 도면 미리보기. [가져오기]로 <code>.scr</code> 를 불러올 수 있고, 저장한 예제는 MACRO 명령&#183;메뉴와 AI 참고 예제로 쓰입니다.</li>
+<li><strong>CAD 작업 입력</strong>: 스튜디오의 [● CAD 작업 입력]을 누른 뒤 메인 창에서 그리거나 고치면, 명령이 끝날 때마다 그 명령과 입력(클릭한 좌표&#183;친 값&#183;고른 객체)이 바로 Command Flow 단계로 들어옵니다. CAD 에서 UNDO 하면 마지막 단계도 빠지고, [■ 입력 멈춤]을 누르면 멈춥니다. 화면 이동&#183;확대(ZOOM/PAN 등)는 들어오지 않습니다.</li>
+<li><strong>반복 작업 감지</strong>: 같은 명령 묶음을 3번 반복하면 매개변수화된 매크로를 제안합니다.</li>
+<li>예제 폴더(설치 폴더 <code>Examples</code>)의 <code>.scr</code> 를 실행하거나 스튜디오로 가져오면 같은 이름의 <code>.dwg</code> 와 똑같은 도면이 만들어집니다.</li>
+</ul>
+<h2>12. AI 기능</h2>
+<ol>
+<li>Anthropic 계정으로 인증합니다: 터미널에서 <code>ant auth login</code>(권장) 또는 환경변수 <code>ANTHROPIC_API_KEY</code>. 키는 프로그램에 저장하지 않습니다.</li>
+<li>AI 탭에 &quot;외곽 사각형 안에 3m 간격으로 기둥을 배치해 줘&quot; 처럼 요청하면 AI 가 도면을 조회하고 명령으로 직접 그립니다. 한 요청 = Undo 한 단계.</li>
+<li>모델은 ⚙ 옵션 또는 환경변수 <code>CK_AI_MODEL</code> 로 바꿀 수 있습니다.</li>
+<li>AI 를 쓰면 요청 문장과 요청 처리에 필요한 도면 정보가 Anthropic 으로 전송됩니다(개인정보 처리방침 참고). 요금은 사용자의 Anthropic 계정에 청구됩니다.</li>
+</ol>
+<h2>13. 예제</h2>
+<table><tr><th>파일</th><th>내용</th></tr>
+<tr><td>01_기본도형</td><td>선&#183;폴리선(호 포함)&#183;원&#183;호&#183;다각형&#183;직사각형, 중심선 선종류(LTSCALE)</td></tr>
+<tr><td>02_문자와치수</td><td>TEXT&#183;MTEXT, 선형&#183;정렬&#183;반지름 치수(DIMSCALE)</td></tr>
+<tr><td>03_블록과해치</td><td>속성 있는 블록 정의(ATTDEF&#183;BLOCK), 삽입(INSERT)과 속성값, 해치</td></tr>
+<tr><td>04_3D돌출과단면</td><td>구멍 있는 판 돌출, 고리 회전, SECTION 으로 단면 A-A / B-B</td></tr>
+<tr><td>05a/05b_외부참조</td><td>평면 도면을 상대 경로 외부 참조로 두 번 부착</td></tr>
+</table>
+<p>각 예제는 <code>.scr</code>(만드는 명령) + <code>.dwg</code>(결과) + <code>.png</code>(미리보기) 입니다.</p>
+<h2>14. 문제 해결</h2>
+<ul>
+<li>한글이 깨짐: R2004 이하 DWG 는 코드페이지 949 로 저장합니다. 다른 프로그램에서 깨지면 DWG 2018 로 저장해 보세요.</li>
+<li>글꼴이 다르게 보임: SHX 글꼴은 대체 TTF 로 그립니다(옵션 &gt; 글꼴 대체 규칙, 글꼴 추가).</li>
+<li>외부 참조 &#39;찾을 수 없음&#39;: XREF 관리자 &gt; 경로 변경.</li>
+<li>프로그램 검사: <code>CivilKnightDWG.exe --selftest &lt;폴더&gt;</code> 로 자동 점검 결과(selftest.log)를 만들 수 있습니다.</li>
+</ul>
+<h2>부록</h2>
+<ul>
+<li><code>명령_레퍼런스.md</code> — 모든 명령의 별칭&#183;설명&#183;스크립트 형식(<code>CivilKnightDWG.exe --commandref &lt;파일&gt;</code> 로 다시 생성).</li>
+</ul>
+</body></html>

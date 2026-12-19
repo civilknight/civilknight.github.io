@@ -1,0 +1,140 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>CivilKnightDWG 명령 레퍼런스</title><style>body{font-family:"Segoe UI","Malgun Gothic",sans-serif;max-width:980px;margin:24px auto;padding:0 16px;line-height:1.6;color:#222}h1,h2,h3{color:#123}h2{border-bottom:1px solid #ccd;padding-bottom:4px;margin-top:34px}table{border-collapse:collapse;margin:10px 0;width:100%}th,td{border:1px solid #bbc;padding:5px 9px;text-align:left;vertical-align:top}th{background:#eef2f8}code{background:#f2f4f7;padding:1px 4px;border-radius:3px;font-family:Consolas,monospace;font-size:.92em}pre{background:#f2f4f7;padding:10px;overflow:auto}blockquote{border-left:5px solid #c0392b;background:#fdf1ef;margin:14px 0;padding:8px 14px}</style></head><body>
+<h1>CivilKnightDWG 명령 레퍼런스</h1>
+<p>명령 90개. 명령줄&#183;메뉴&#183;스크립트(.scr)&#183;매크로&#183;AI 가 모두 같은 명령을 씁니다. 스크립트 형식에서 <code>&quot;&quot;</code> 는 빈 입력(Enter), 점은 <code>x,y</code> 또는 <code>x,y,z</code>, 선택은 <code>W 구석1 구석2</code>&#183;<code>C 구석1 구석2</code>&#183;<code>L</code>(마지막)&#183;<code>ALL</code>&#183;점(그 위치 객체) 다음 <code>&quot;&quot;</code> 로 끝냅니다.</p>
+<p>이 파일은 <code>CivilKnightDWG.exe --commandref &lt;파일&gt;</code> 로 다시 만들 수 있습니다.</p>
+<h2>3D</h2>
+<table><tr><th>명령</th><th>별칭</th><th>설명</th><th>스크립트 형식</th></tr>
+<tr><td><code>EXTRUDE</code></td><td>EXT</td><td>닫힌 2D 단면 → 3D 솔리드 돌출(안쪽 닫힌 도형은 구멍)</td><td><code>EXTRUDE 선택토큰... &quot;&quot; 높이  |  ... &quot;&quot; D 시작점 끝점  |  ... &quot;&quot; P 경로선택토큰</code></td></tr>
+<tr><td><code>OBJOUT</code></td><td>EXPORTOBJ</td><td>3D 솔리드/3DFACE → OBJ 파일 (객체마다 그룹, 레이어 색 재질)</td><td><code>OBJOUT 파일경로.obj</code></td></tr>
+<tr><td><code>REVOLVE</code></td><td>REV</td><td>닫힌 2D 단면을 축 둘레로 회전 → 3D 솔리드</td><td><code>REVOLVE 선택토큰... &quot;&quot; 축시작점 축끝점 각도(기본 360)  |  ... &quot;&quot; X|Y|Z 각도  |  ... &quot;&quot; O 선선택토큰 각도</code></td></tr>
+<tr><td><code>SECTION</code></td><td>SEC</td><td>3D 솔리드를 평면으로 끊은 단면 → 2D 단면도(윤곽+해치+이름, 평면에 단면선) 또는 제자리 3D 윤곽</td><td><code>SECTION 선택토큰... &quot;&quot; 점1 점2 [점3|&quot;&quot;=수직] [Drawing 놓을점 이름 | Region]  |  ... &quot;&quot; XY|YZ|ZX 평면점 ...</code></td></tr>
+<tr><td><code>SLICE</code></td><td>SL</td><td>3D 솔리드를 평면으로 자른다(한쪽 남기기/둘 다)</td><td><code>SLICE 선택토큰... &quot;&quot; 점1 점2 [점3|&quot;&quot;=수직] 남길쪽점|B  |  ... &quot;&quot; XY|YZ|ZX 평면점 남길쪽점|B</code></td></tr>
+<tr><td><code>STLOUT</code></td><td>EXPORTSTL</td><td>3D 솔리드/3DFACE → STL(이진) 파일 (3D 프린트, 다른 3D 프로그램)</td><td><code>STLOUT 파일경로.stl</code></td></tr>
+<tr><td><code>SWEEP</code></td><td></td><td>닫힌 2D 단면을 경로(선/폴리선/호/스플라인)를 따라 → 3D 솔리드. 단면은 경로 시작점에 수직으로 맞춘다</td><td><code>SWEEP 단면선택토큰... &quot;&quot; 경로선택토큰</code></td></tr>
+</table>
+<h2>그리기</h2>
+<table><tr><th>명령</th><th>별칭</th><th>설명</th><th>스크립트 형식</th></tr>
+<tr><td><code>ARC</code></td><td>A</td><td>호</td><td><code>ARC 시작점 두번째점 끝점 | ARC C 중심점 시작점 끝점(반시계)</code></td></tr>
+<tr><td><code>CIRCLE</code></td><td>C</td><td>원</td><td><code>CIRCLE 중심점 반지름 | CIRCLE 중심점 D 지름 | CIRCLE 2P 점1 점2 | CIRCLE 3P 점1 점2 점3</code></td></tr>
+<tr><td><code>ELLIPSE</code></td><td>EL</td><td>타원</td><td><code>ELLIPSE C 중심점 축끝점 다른축거리 | ELLIPSE 축끝점1 축끝점2 다른축거리</code></td></tr>
+<tr><td><code>HATCH</code></td><td>H, BHATCH</td><td>해치(내부 점 또는 객체 선택)</td><td><code>HATCH [P 패턴이름] [S 축척] [A 각도] [O 객체선택 모드 → 선택토큰 &quot;&quot;] 내부점1 [내부점2 ...] &quot;&quot;</code></td></tr>
+<tr><td><code>LINE</code></td><td>L</td><td>선(연속)</td><td><code>LINE 점1 점2 [점3 ...] (&quot;&quot;=끝 | C=닫기 | U=마지막 취소)</code></td></tr>
+<tr><td><code>PLINE</code></td><td>PL</td><td>폴리선(호 세그먼트 포함)</td><td><code>PLINE 점1 점2 ... (&quot;&quot;=끝 | C=닫기 | A=호 모드(다음 점은 호 끝점) | L=선 모드 | W 시작폭 끝폭)</code></td></tr>
+<tr><td><code>POINT</code></td><td>PO</td><td>점</td><td><code>POINT 점</code></td></tr>
+<tr><td><code>POLYGON</code></td><td>POL</td><td>정다각형</td><td><code>POLYGON 변수 중심점 [I=내접|C=외접] 반지름</code></td></tr>
+<tr><td><code>RAY</code></td><td></td><td>반직선: 시작점에서 통과점 쪽으로 끝없이 (Enter 까지 계속)</td><td><code>RAY 시작점 통과점 ... &quot;&quot;</code></td></tr>
+<tr><td><code>RECTANG</code></td><td>REC, RECTANGLE</td><td>직사각형(닫힌 폴리선)</td><td><code>RECTANG 구석1 구석2 | RECTANG 구석1 D 가로 세로 (구석2 방향 점은 생략 가능)</code></td></tr>
+<tr><td><code>SOLID</code></td><td>SO</td><td>채운 삼각/사각형</td><td><code>SOLID 점1 점2 점3 [점4|&quot;&quot;]</code></td></tr>
+<tr><td><code>SPLINE</code></td><td>SPL</td><td>스플라인(맞춤점)</td><td><code>SPLINE 점1 점2 점3 ... &quot;&quot;</code></td></tr>
+<tr><td><code>XLINE</code></td><td>XL</td><td>무한선(구성선): 두 점 / 수평(H) / 수직(V) / 각도(A) / 이등분(B) / 간격띄우기(O), Enter 까지 계속</td><td><code>XLINE 점 통과점 ... &quot;&quot; | XLINE H 통과점 ... | XLINE V 통과점 ... | XLINE A 각도(또는 R 선 각도) 통과점 ... | XLINE B 꼭짓점 시작점 끝점 ... | XLINE O 거리(또는 T) 선 쪽 ...</code></td></tr>
+</table>
+<h2>도구</h2>
+<table><tr><th>명령</th><th>별칭</th><th>설명</th><th>스크립트 형식</th></tr>
+<tr><td><code>-PURGE</code></td><td>-PU</td><td>PURGE 명령줄 판(대화상자 없이)</td><td><code>-PURGE [All | Blocks 이름* | ... | Items ...]</code></td></tr>
+<tr><td><code>HELP</code></td><td>?</td><td>명령 목록/사용법</td><td><code>HELP [명령]</code></td></tr>
+<tr><td><code>PURGE</code></td><td>PU</td><td>사용하지 않는 블록/레이어/선종류/문자&#183;치수 스타일, 길이 0 객체, 빈 문자 정리 (화면=대화상자)</td><td><code>PURGE [All | Blocks 이름* | Layers 이름* | LTypes 이름* | STyles 이름* | Dimstyles 이름* | Zero | Empty | Items B:이름|L:이름|...]</code></td></tr>
+<tr><td><code>SCRIPT</code></td><td>SCR</td><td>스크립트(.scr) 실행</td><td><code>SCRIPT 파일경로</code></td></tr>
+</table>
+<h2>도면층</h2>
+<table><tr><th>명령</th><th>별칭</th><th>설명</th><th>스크립트 형식</th></tr>
+<tr><td><code>COLOR</code></td><td>COL</td><td>현재 색 설정</td><td><code>COLOR 색(ByLayer, 1~255, red, #RRGGBB)</code></td></tr>
+<tr><td><code>LAYER</code></td><td>LA, -LAYER</td><td>레이어 관리</td><td><code>LAYER [M 이름(만들고 현재로) | S 이름(현재) | N 이름 | C 색 이름 | L 선종류 이름 | ON/OFF/FREEZE/THAW/LOCK/UNLOCK 이름 | D 이름(삭제)] ... &quot;&quot;</code></td></tr>
+<tr><td><code>LINETYPE</code></td><td>LT, CELTYPE</td><td>현재 선종류 설정</td><td><code>LINETYPE 이름(ByLayer, Continuous, HIDDEN, CENTER, ...)</code></td></tr>
+</table>
+<h2>문자</h2>
+<table><tr><th>명령</th><th>별칭</th><th>설명</th><th>스크립트 형식</th></tr>
+<tr><td><code>MTEXT</code></td><td>MT, T</td><td>여러 줄 문자(구석 두 점 → 문자 편집 창)</td><td><code>MTEXT 구석1 [H 높이] [J TL|TC|TR|ML|MC|MR|BL|BC|BR] [R 각도] [S 스타일] [L 줄간격비율] (구석2 | W 폭) 내용(줄바꿈은 \P)</code></td></tr>
+<tr><td><code>TEXT</code></td><td>DT, DTEXT</td><td>한 줄 문자</td><td><code>TEXT [J 정렬(L/C/R/M/TL/TC/TR/ML/MC/MR/BL/BC/BR)] 시작점 높이 회전각 내용 [다음 줄 내용...] &quot;&quot;(스크립트에서는 빈 입력으로 끝)</code></td></tr>
+</table>
+<h2>보기</h2>
+<table><tr><th>명령</th><th>별칭</th><th>설명</th><th>스크립트 형식</th></tr>
+<tr><td><code>3DORBIT</code></td><td>3DO, ORBIT</td><td>3D 궤도 보기 켜기/끄기</td><td><code>3DORBIT  (켠 동안 왼쪽 드래그=회전, Shift+가운데 드래그는 언제나 회전)</code></td></tr>
+<tr><td><code>HIDE</code></td><td>HI</td><td>숨은선 제거 보기</td><td><code>HIDE</code></td></tr>
+<tr><td><code>OSNAP</code></td><td>OS, DSETTINGS, DS</td><td>객체 스냅 설정 창(늘 켜 둘 스냅 모드&#183;객체 스냅 켜기&#183;조준창 크기)</td><td><code>OSNAP (화면: 설정 창) / 스크립트: OSNAP END,MID,CEN,NOD,QUA,INT,EXT,INS,PER,TAN,NEA,APP,GCE 중 쉼표로, NONE = 모두 끔</code></td></tr>
+<tr><td><code>PAN</code></td><td>P</td><td>초점이동</td><td><code>PAN 점1 점2</code></td></tr>
+<tr><td><code>PLAN</code></td><td></td><td>평면 보기로</td><td><code>PLAN</code></td></tr>
+<tr><td><code>REGEN</code></td><td>RE, REGENALL</td><td>재생성</td><td><code>REGEN</code></td></tr>
+<tr><td><code>SHADE</code></td><td>SHA</td><td>음영 보기</td><td><code>SHADE</code></td></tr>
+<tr><td><code>VIEW</code></td><td>-VIEW, V</td><td>보기 방향(평면/정면/등각…)</td><td><code>VIEW Top|Bottom|Front|Back|Left|Right|SWiso|SEiso|NEiso|NWiso</code></td></tr>
+<tr><td><code>VPOINT</code></td><td>VP</td><td>보기 방향을 각도로 지정</td><td><code>VPOINT XY평면각도 고도  (예: 225 35.264 = 남서 등각, 270 90 = 평면)</code></td></tr>
+<tr><td><code>VSCURRENT</code></td><td>VS, SHADEMODE</td><td>표시 스타일(선/숨은선/음영)</td><td><code>VSCURRENT Wireframe|Hidden|Shaded|ShadedEdges</code></td></tr>
+<tr><td><code>ZOOM</code></td><td>Z</td><td>줌</td><td><code>ZOOM [E=범위 | W 구석1 구석2 | 배율(예: 2, 0.5)]</code></td></tr>
+<tr><td><code>ZOOMSCALE</code></td><td></td><td>배율 줌</td><td><code>ZOOMSCALE 배율</code></td></tr>
+</table>
+<h2>블록</h2>
+<table><tr><th>명령</th><th>별칭</th><th>설명</th><th>스크립트 형식</th></tr>
+<tr><td><code>ATTDEF</code></td><td>ATT</td><td>속성 정의</td><td><code>ATTDEF 태그 프롬프트 기본값 시작점 높이 [회전각]</code></td></tr>
+<tr><td><code>BLOCK</code></td><td>B</td><td>블록 정의(선택 객체 → 블록, 원본은 블록 참조로 교체)</td><td><code>BLOCK 이름 기준점 선택토큰... &quot;&quot; [R=유지|C=참조로 변환(기본)|D=삭제]</code></td></tr>
+<tr><td><code>INSERT</code></td><td>I, DDINSERT, -INSERT</td><td>블록 삽입(화면: 삽입 대화상자, 다른 도면 파일도 블록으로)</td><td><code>INSERT [*]블록이름|파일.dwg 삽입점 X축척 [Y축척(&quot;&quot;=X와 같음)] 회전각 [속성값...]  (*이름 = 분해해서 삽입)</code></td></tr>
+</table>
+<h2>설정</h2>
+<table><tr><th>명령</th><th>별칭</th><th>설명</th><th>스크립트 형식</th></tr>
+<tr><td><code>SETVAR</code></td><td>SET</td><td>시스템 변수</td><td><code>SETVAR 변수 값 (TEXTSIZE, LTSCALE, DIMSCALE, MIRRTEXT 0/1, HPNAME, HPSCALE, HPANG, PDMODE, PDSIZE, TEXTSTYLE, DIMSTYLE, CLAYER, INSUNITS 4=mm)</code></td></tr>
+</table>
+<h2>수정</h2>
+<table><tr><th>명령</th><th>별칭</th><th>설명</th><th>스크립트 형식</th></tr>
+<tr><td><code>ARRAY</code></td><td>AR</td><td>배열(직사각형/원형)</td><td><code>ARRAY 선택토큰(ALL | L | P | #핸들,... | W p1 p2 | C p1 p2 | LAYER:이름 | TYPE:LINE) 뒤 &quot;&quot; R 행수 열수 행간격 열간격 | P 중심점 개수 채울각도(360) [Y=회전|N]</code></td></tr>
+<tr><td><code>COPY</code></td><td>CO, CP</td><td>복사(여러 번)</td><td><code>COPY 선택토큰(ALL | L | P | #핸들,... | W p1 p2 | C p1 p2 | LAYER:이름 | TYPE:LINE) 뒤 &quot;&quot; 기준점 두번째점 [두번째점...] &quot;&quot;</code></td></tr>
+<tr><td><code>DRAWORDER</code></td><td>DR</td><td>그리기 순서</td><td><code>DRAWORDER 선택토큰(ALL | L | P | #핸들,... | W p1 p2 | C p1 p2 | LAYER:이름 | TYPE:LINE) 뒤 &quot;&quot; [F=맨 앞|B=맨 뒤]</code></td></tr>
+<tr><td><code>ERASE</code></td><td>E, DELETE</td><td>지우기</td><td><code>ERASE 선택토큰(ALL | L | P | #핸들,... | W p1 p2 | C p1 p2 | LAYER:이름 | TYPE:LINE) 뒤 &quot;&quot; </code></td></tr>
+<tr><td><code>EXPLODE</code></td><td>X</td><td>분해(블록/폴리선/해치/치수/문자)</td><td><code>EXPLODE 선택토큰(ALL | L | P | #핸들,... | W p1 p2 | C p1 p2 | LAYER:이름 | TYPE:LINE) 뒤 &quot;&quot; </code></td></tr>
+<tr><td><code>EXTEND</code></td><td>EX</td><td>연장: 연장할 끝 쪽을 누르면 가장 가까운 경계까지 (빠른 작업=모든 객체가 경계, Shift+클릭=자르기)</td><td><code>EXTEND 연장할끝근처의점 [점...] &quot;&quot; | B 경계선택 &quot;&quot; 점... | F 울타리점... &quot;&quot; | C 구석1 구석2 | O Quick|Standard | U</code></td></tr>
+<tr><td><code>FILLET</code></td><td>F</td><td>모깎기(두 선)</td><td><code>FILLET [R 반지름] 선1(#핸들 또는 점) 선2</code></td></tr>
+<tr><td><code>FILLETRAD</code></td><td></td><td>모깎기 반지름 설정</td><td><code>FILLETRAD 반지름</code></td></tr>
+<tr><td><code>MATCHPROP</code></td><td>MA</td><td>속성 일치(레이어/색/선종류/축척/선가중치)</td><td><code>MATCHPROP 원본(#핸들) 대상선택토큰 &quot;&quot;</code></td></tr>
+<tr><td><code>MIRROR</code></td><td>MI</td><td>대칭</td><td><code>MIRROR 선택토큰(ALL | L | P | #핸들,... | W p1 p2 | C p1 p2 | LAYER:이름 | TYPE:LINE) 뒤 &quot;&quot; 대칭선점1 대칭선점2 [Y=원본삭제|N]</code></td></tr>
+<tr><td><code>MOVE</code></td><td>M</td><td>이동</td><td><code>MOVE 선택토큰(ALL | L | P | #핸들,... | W p1 p2 | C p1 p2 | LAYER:이름 | TYPE:LINE) 뒤 &quot;&quot; 기준점 두번째점 (또는 D 변위 x,y)</code></td></tr>
+<tr><td><code>OFFSET</code></td><td>O</td><td>간격띄우기(선/원/호/폴리선)</td><td><code>OFFSET 거리 객체(#핸들) 방향점 [객체 방향점 ...] &quot;&quot;</code></td></tr>
+<tr><td><code>ROTATE</code></td><td>RO</td><td>회전</td><td><code>ROTATE 선택토큰(ALL | L | P | #핸들,... | W p1 p2 | C p1 p2 | LAYER:이름 | TYPE:LINE) 뒤 &quot;&quot; 기준점 각도(도) [C=복사 후 회전]</code></td></tr>
+<tr><td><code>SCALE</code></td><td>SC</td><td>축척</td><td><code>SCALE 선택토큰(ALL | L | P | #핸들,... | W p1 p2 | C p1 p2 | LAYER:이름 | TYPE:LINE) 뒤 &quot;&quot; 기준점 축척비율 [C=복사]</code></td></tr>
+<tr><td><code>SETPROP</code></td><td>CHPROP</td><td>선택 객체 속성 변경(속성 창의 모든 속성)</td><td><code>SETPROP 선택토큰(ALL | L | P | #핸들,... | W p1 p2 | C p1 p2 | LAYER:이름 | TYPE:LINE) 뒤 &quot;&quot; 속성이름(예: Layer, Color, Linetype, Radius, Height, TextString, PatternScale 또는 한글 표시이름) 값 [속성이름 값 ...] &quot;&quot;</code></td></tr>
+<tr><td><code>TRIM</code></td><td>TR</td><td>자르기: 자를 부분을 누르면 가장 가까운 교차점 사이를 지움 (빠른 작업=모든 객체가 절단 모서리, Shift+클릭=연장)</td><td><code>TRIM 자를부분의점 [점...] &quot;&quot; | T 절단모서리선택 &quot;&quot; 점... | F 울타리점... &quot;&quot; | C 구석1 구석2 | O Quick|Standard | R 지울객체 &quot;&quot; | U</code></td></tr>
+</table>
+<h2>외부 참조</h2>
+<table><tr><th>명령</th><th>별칭</th><th>설명</th><th>스크립트 형식</th></tr>
+<tr><td><code>-IMAGE</code></td><td></td><td>이미지 참조 명령줄: ? 목록, Reload(다시 읽기), Detach(분리=그 파일의 이미지 모두 지움), Path(경로 변경)</td><td><code>-IMAGE [?|Reload|Detach|Path] 파일이름(경로 또는 이름, * 와일드카드) [새경로]</code></td></tr>
+<tr><td><code>-XREF</code></td><td>-XR</td><td>외부 참조 명령줄: ? 목록, Reload, Unload, Detach, Bind, Insert(결합-삽입), Path, Overlay, Attach</td><td><code>-XREF [?|Reload|Unload|Detach|Bind|Insert|Path|Overlay|Attach] 이름(* 와일드카드) [새경로]</code></td></tr>
+<tr><td><code>IMAGEATTACH</code></td><td>IAT</td><td>이미지 파일을 참조로 부착(도면에는 경로만 저장)</td><td><code>IMAGEATTACH 파일경로 [Relative|Full] 삽입점(왼쪽아래) 폭(&quot;&quot;=픽셀 수) 회전각</code></td></tr>
+<tr><td><code>XATTACH</code></td><td>XA</td><td>외부 도면(DWG/DXF)을 참조로 부착: 도면에는 경로만 저장되고 원본이 바뀌면 다시 로드로 반영</td><td><code>XATTACH 파일경로 [Attach|Overlay] [Relative|Full] 삽입점 축척 회전각</code></td></tr>
+<tr><td><code>XREF</code></td><td>XR, EXTERNALREFERENCES, IMAGE, IMAGEMANAGER</td><td>외부 참조 관리자(도면&#183;이미지 목록, 부착/다시 로드/언로드/분리/결합/경로 변경). 명령줄은 -XREF</td><td><code>XREF (화면: 관리자 창) | 스크립트: -XREF 와 같음</code></td></tr>
+</table>
+<h2>조회</h2>
+<table><tr><th>명령</th><th>별칭</th><th>설명</th><th>스크립트 형식</th></tr>
+<tr><td><code>AREA</code></td><td>AA</td><td>면적</td><td><code>AREA 점1 점2 점3 ... &quot;&quot; | AREA O #핸들</code></td></tr>
+<tr><td><code>COUNT</code></td><td></td><td>종류/레이어/블록별 개수</td><td><code>COUNT [선택토큰 &quot;&quot;]</code></td></tr>
+<tr><td><code>DIST</code></td><td>DI</td><td>거리</td><td><code>DIST 점1 점2</code></td></tr>
+<tr><td><code>ID</code></td><td></td><td>점 좌표</td><td><code>ID 점</code></td></tr>
+<tr><td><code>LIST</code></td><td>LI</td><td>객체 정보</td><td><code>LIST 선택토큰 &quot;&quot;</code></td></tr>
+</table>
+<h2>치수</h2>
+<table><tr><th>명령</th><th>별칭</th><th>설명</th><th>스크립트 형식</th></tr>
+<tr><td><code>DIM</code></td><td>DIMSMART</td><td>스마트 치수: 선→선형/정렬, 원→지름, 호→반지름, 선 두 개→각도, 점 두 개→선형 (Enter 로 끝날 때까지 계속)</td><td><code>DIM 점|객체점 [두번째점] 치수선위치 ... &quot;&quot; | 위치 대신 A=정렬 H=수평 V=수직, 원은 R=반지름 D=지름 | 첫 입력에 C=연속 B=기준선 G=각도(꼭짓점 방식)</code></td></tr>
+<tr><td><code>DIMALIGNED</code></td><td>DAL</td><td>정렬 치수</td><td><code>DIMALIGNED 원점1 원점2 치수선위치</code></td></tr>
+<tr><td><code>DIMANGULAR</code></td><td>DAN</td><td>각도 치수(꼭짓점 방식)</td><td><code>DIMANGULAR 꼭짓점 점1 점2 호위치</code></td></tr>
+<tr><td><code>DIMBASELINE</code></td><td>DBA, DIMBASE</td><td>기준선 치수: 직전 선형 치수의 첫 점을 기준으로 간격을 두고 쌓기</td><td><code>DIMBASELINE 다음점 다음점 ... &quot;&quot;</code></td></tr>
+<tr><td><code>DIMCONTINUE</code></td><td>DCO, DIMCONT</td><td>연속 치수: 직전 선형 치수의 두 번째 점에서 이어서</td><td><code>DIMCONTINUE 다음점 다음점 ... &quot;&quot;</code></td></tr>
+<tr><td><code>DIMDIAMETER</code></td><td>DDI</td><td>지름 치수</td><td><code>DIMDIAMETER 원/호선택 치수선위치</code></td></tr>
+<tr><td><code>DIMLINEAR</code></td><td>DLI, DIMLIN</td><td>선형 치수(수평/수직)</td><td><code>DIMLINEAR 원점1 원점2 치수선위치 [H=수평|V=수직|R 각도 는 위치 대신]</code></td></tr>
+<tr><td><code>DIMRADIUS</code></td><td>DRA</td><td>반지름 치수</td><td><code>DIMRADIUS 원/호선택(#핸들 또는 점) 치수선위치</code></td></tr>
+<tr><td><code>LEADER</code></td><td>LE, QLEADER</td><td>지시선 + 문자</td><td><code>LEADER 화살표점 다음점 ... &quot;&quot; 문자</code></td></tr>
+</table>
+<h2>파일</h2>
+<table><tr><th>명령</th><th>별칭</th><th>설명</th><th>스크립트 형식</th></tr>
+<tr><td><code>PLOT</code></td><td>PRINT</td><td>출력 대화상자: 프린터/PDF/PNG, 용지, 출력 영역(범위&#183;화면&#183;윈도우), 축척, 간격띄우기, 스타일, 방향, 미리보기</td><td></td></tr>
+<tr><td><code>PREVIEW</code></td><td>PRE</td><td>출력 미리보기(마지막 출력 설정 그대로)</td><td></td></tr>
+</table>
+<h2>편집</h2>
+<table><tr><th>명령</th><th>별칭</th><th>설명</th><th>스크립트 형식</th></tr>
+<tr><td><code>COPYCLIP</code></td><td></td><td>선택 객체를 클립보드로 복사(Ctrl+C)</td><td><code>COPYCLIP 선택토큰 &quot;&quot;</code></td></tr>
+<tr><td><code>CUTCLIP</code></td><td></td><td>선택 객체를 잘라 클립보드로(Ctrl+X)</td><td><code>CUTCLIP 선택토큰 &quot;&quot;</code></td></tr>
+<tr><td><code>PASTECLIP</code></td><td></td><td>클립보드 객체 붙여넣기(Ctrl+V): 삽입점 지정</td><td><code>PASTECLIP 삽입점</code></td></tr>
+<tr><td><code>REDO</code></td><td></td><td>명령 복구</td><td><code>REDO</code></td></tr>
+<tr><td><code>SELECT</code></td><td></td><td>선택 세트 만들기(이후 P 로 사용)</td><td><code>SELECT 선택토큰 &quot;&quot;</code></td></tr>
+<tr><td><code>SELECTSIMILAR</code></td><td>SSIM</td><td>같은 종류&#183;같은 레이어 객체를 모두 선택(블록은 같은 이름)</td><td><code>SELECTSIMILAR 선택토큰 &quot;&quot;</code></td></tr>
+<tr><td><code>UNDO</code></td><td>U</td><td>명령 취소</td><td><code>UNDO [횟수]</code></td></tr>
+</table>
+<h2>AI</h2>
+<table><tr><th>명령</th><th>별칭</th><th>설명</th><th>스크립트 형식</th></tr>
+<tr><td><code>MACRO</code></td><td>RUNMACRO</td><td>저장된 매크로 실행</td><td><code>MACRO 이름 [매개변수=값 ...] &quot;&quot;</code></td></tr>
+</table>
+</body></html>
