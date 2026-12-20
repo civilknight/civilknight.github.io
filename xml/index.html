@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CivilKnight XML - 무료 스프레드시트 / Free spreadsheet</title>
+<meta name="description" content="CivilKnight XML: a free Windows spreadsheet that opens and saves .xlsx, with C# scripts and an AI Command Studio. 무료 스프레드시트(Windows), .xlsx 호환, C# 스크립트, AI 함수 만들기.">
+<style>
+  :root{--navy:#12303f;--accent:#e08a00;--bg:#f6f8fa;--card:#fff;--line:#dfe5ea;--txt:#1d2a33;--mut:#5b6b77}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Malgun Gothic",system-ui,sans-serif;color:var(--txt);background:var(--bg);line-height:1.65}
+  header{background:var(--navy);color:#fff;padding:28px 20px 22px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px}
+  header .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  header img{width:72px;height:72px;background:#fff;border-radius:8px;padding:4px}
+  h1{margin:0;font-size:1.7rem} header p{margin:.2rem 0 0;color:#cfe0ea}
+  header a{color:#cfe0ea}
+  .lang{margin-left:auto;display:flex;gap:6px}
+  .lang button{border:1px solid #6b8a9a;background:transparent;color:#fff;padding:5px 12px;border-radius:14px;cursor:pointer}
+  .lang button.on{background:#fff;color:var(--navy);font-weight:600}
+  .beta{background:#fff4dc;border-bottom:2px solid var(--accent);padding:12px 0;font-size:.97rem}
+  main{padding:22px 0 50px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:16px 0}
+  h2{margin:.1rem 0 .6rem;font-size:1.25rem;color:var(--navy)}
+  ul{margin:.3rem 0 .3rem 1.1rem;padding:0} li{margin:.2rem 0}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:8px;margin:6px 8px 6px 0}
+  .btn.alt{background:var(--navy)}
+  .note{color:var(--mut);font-size:.92rem}
+  .shots{display:flex;gap:10px;flex-wrap:wrap} .shots img{width:calc(33.3% - 7px);min-width:220px;border:1px solid var(--line);border-radius:6px;background:#222}
+  table{border-collapse:collapse;width:100%;font-size:.95rem} td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top} th{background:#eef3f6}
+  footer{color:var(--mut);font-size:.88rem;padding:10px 0 40px}
+  [data-l]{display:none} body.ko [data-l="ko"], body.en [data-l="en"]{display:block}
+  body.ko span[data-l="ko"], body.en span[data-l="en"], body.ko a[data-l="ko"], body.en a[data-l="en"]{display:inline-block}
+  body.ko li[data-l="ko"], body.en li[data-l="en"]{display:list-item}
+  code{background:#eef3f6;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body class="ko">
+<header>
+  <div class="wrap">
+    <img src="CK_XML.png" alt="CK XML">
+    <div>
+      <h1>CivilKnight XML</h1>
+      <p data-l="ko">수식 + C# 스크립트 + AI 로 함수를 만드는 무료 스프레드시트 (Windows, .xlsx 호환)</p>
+      <p data-l="en">A free spreadsheet where you build functions with formulas, C# scripts and AI (Windows, .xlsx compatible)</p>
+      <p><a href="../" data-l="ko">← CivilKnight 홈</a><a href="../" data-l="en">← CivilKnight home</a></p>
+    </div>
+    <div class="lang"><button id="bko" class="on" onclick="setLang('ko')">한국어</button><button id="ben" onclick="setLang('en')">English</button></div>
+  </div>
+</header>
+
+<div class="beta"><div class="wrap">
+  <div data-l="ko"><b>⚠ 첫 공개 버전입니다.</b> 기능이 계속 추가·수정됩니다. 중요한 문서는 <b>원본을 따로 보관</b>한 뒤 작업하세요.</div>
+  <div data-l="en"><b>⚠ First public version.</b> Features are still being added. <b>Keep a copy of the original</b> before editing important files.</div>
+</div></div>
+
+<main><div class="wrap">
+
+<section>
+  <h2 data-l="ko">다운로드</h2><h2 data-l="en">Download</h2>
+  <p>
+    <a class="btn" href="https://github.com/civilknight/civilknight.github.io/releases/download/xml-v1.0.0/CivilKnightXML-Setup-1.0.0.exe">⬇ <span data-l="ko">설치 파일 받기 (Windows, 약 61 MB)</span><span data-l="en">Download installer (Windows, ~61 MB)</span></a>
+    <a class="btn alt" href="https://github.com/civilknight/civilknight.github.io/releases/download/xml-v1.0.0/CivilKnightXML-1.0.0-win-x64-portable.zip">🗜 <span data-l="ko">포터블 zip (약 81 MB)</span><span data-l="en">Portable zip (~81 MB)</span></a>
+  </p>
+  <ul>
+    <li data-l="ko"><b>현재 버전</b>: 1.0.0 (2026-12-20, 첫 공개)</li>
+    <li data-l="en"><b>Current version</b>: 1.0.0 (2026-12-20, first release)</li>
+    <li>SHA-256 Setup <code style="word-break:break-all">7154BB498978F0DC07D3B88F6BDFAF5B1CE43BEEF74E8433FEC7C0A08113917D</code></li>
+    <li>SHA-256 zip <code style="word-break:break-all">61B0F73F8A8C72D959AC8286EF638381C7A50C7BC95362839B4C136025B0E147</code></li>
+    <li data-l="ko"><b>필요 사양</b>: Windows 10/11 64비트. .NET 런타임이 들어 있어 따로 설치할 것이 없습니다. 관리자 권한 없이 설치됩니다.</li>
+    <li data-l="en"><b>Requirements</b>: Windows 10/11 64-bit. The .NET runtime is included; no administrator rights needed.</li>
+    <li data-l="ko">설치 파일에 아직 코드 서명이 없어 Windows 가 <b>"PC 보호"</b> 경고를 띄울 수 있습니다. 이 페이지에서 받았다면 "추가 정보 → 실행"을 누르세요.</li>
+    <li data-l="en">Windows may show a <b>"Windows protected your PC"</b> warning because the installer is not code-signed yet. If you downloaded it from this page, choose "More info → Run anyway".</li>
+  </ul>
+</section>
+
+<section>
+  <h2 data-l="ko">어떤 프로그램인가요?</h2><h2 data-l="en">What is it?</h2>
+  <ul>
+    <li data-l="ko"><b>.xlsx 문서 열기/저장</b>: .xlsx · .xlsm · .xltx · .csv 열기, .xlsx · .csv 저장</li>
+    <li data-l="en"><b>Open and save .xlsx</b>: opens .xlsx / .xlsm / .xltx / .csv, saves .xlsx / .csv</li>
+    <li data-l="ko"><b>함수 234개</b>: 수학·통계·문자·날짜·조회·논리·재무·공학, 동적 배열(SORT · FILTER · UNIQUE · SEQUENCE), LET · LAMBDA, 자동 완성과 인수 안내</li>
+    <li data-l="en"><b>234 functions</b>: math, statistics, text, date, lookup, logic, finance, engineering, dynamic arrays (SORT, FILTER, UNIQUE, SEQUENCE), LET and LAMBDA, with autocomplete and argument hints</li>
+    <li data-l="ko"><b>C# 스크립트</b>: 수식으로 어려운 계산을 <code>[SheetFunction]</code> 함수와 <code>[SheetMacro]</code> 매크로로 만들어 문서 안에 저장</li>
+    <li data-l="en"><b>C# scripts</b>: write <code>[SheetFunction]</code> functions and <code>[SheetMacro]</code> macros for calculations formulas can't handle, saved inside the workbook</li>
+    <li data-l="ko"><b>AI 명령어 스튜디오</b>: 말로 요청하면 Claude 가 LAMBDA 나 C# 함수를 만들고 테스트한 뒤 추가 (본인 Anthropic 계정 필요, 선택 사항)</li>
+    <li data-l="en"><b>AI Command Studio</b>: describe a function and Claude writes and tests a LAMBDA or C# function (uses your own Anthropic account, optional)</li>
+    <li data-l="ko"><b>차트·그림·양식 컨트롤</b>: 막대·꺾은선·영역·분산형(계열마다 X/Y)·원형·도넛형</li>
+    <li data-l="en"><b>Charts, pictures and form controls</b>: column, line, area, scatter (X/Y per series), pie, doughnut</li>
+    <li data-l="ko"><b>시트 그룹 편집</b>: 여러 시트를 묶어 같은 위치에 입력·붙여넣기·서식·행/열 작업을 한 번에</li>
+    <li data-l="en"><b>Grouped sheets</b>: edit, paste, format and insert/delete rows on several sheets at once</li>
+    <li data-l="ko"><b>인쇄</b>: 인쇄 영역(여러 개), 페이지 설정, 인쇄 제목, 머리글/바닥글, 미리 보기</li>
+    <li data-l="en"><b>Printing</b>: print areas, page setup, print titles, headers/footers, preview</li>
+    <li data-l="ko"><b>여러 시트와 외부 링크</b>: 다른 파일 참조(하위 폴더 포함), 원본이 바뀌면 자동 다시 계산</li>
+    <li data-l="en"><b>Sheets and external links</b>: reference other workbooks (subfolders too), recalculated automatically when the source changes</li>
+  </ul>
+</section>
+
+<section>
+  <h2 data-l="ko">CivilKnight DWG · 3D FEM 과 연결</h2><h2 data-l="en">Works with CivilKnight DWG and 3D FEM</h2>
+  <ul>
+    <li data-l="ko"><b>CivilKnight DWG 1.0.8 이상</b>: 도면에서 <code>XMLTABLE</code> 로 xlsx 범위를 표로 넣고, 표를 더블클릭하면 CivilKnight XML 에서 열립니다. 고쳐서 저장하면 도면 표가 바로 바뀝니다.</li>
+    <li data-l="en"><b>CivilKnight DWG 1.0.8 or later</b>: insert an xlsx range as a drawing table with <code>XMLTABLE</code>; double-click it to edit in CivilKnight XML, and the table updates when you save.</li>
+    <li data-l="ko"><b>CivilKnight 3D FEM</b>: 모델을 저장할 때 성과물(계산서·도면·수량·해석 결과 파일)을 같은 이름으로 다시 만들도록 켤 수 있습니다 (다음 3D FEM 버전부터). 계산서가 외부 링크로 그 파일을 참조하면 모델 → 계산서 → 도면이 차례로 따라 바뀝니다.</li>
+    <li data-l="en"><b>CivilKnight 3D FEM</b>: can regenerate its outputs (report, drawing, quantities, analysis results) under the same names whenever the model is saved (next 3D FEM version). Link your calculation sheet to those files and model → calculation sheet → drawing update in turn.</li>
+    <li data-l="ko">프로그램끼리는 파일로만 주고받으므로 각각 따로 설치해 써도 됩니다.</li>
+    <li data-l="en">The programs only exchange files, so each can be installed and used on its own.</li>
+  </ul>
+  <p><a class="btn alt" href="../dwg/">✏ CivilKnight DWG</a><a class="btn alt" href="../">🏗 CivilKnight 3D FEM</a></p>
+</section>
+
+<section>
+  <h2 data-l="ko">알아 둘 점</h2><h2 data-l="en">Limitations</h2>
+  <ul>
+    <li data-l="ko">피벗 테이블, 스파크라인, 표(구조적 참조), 슬라이서, VBA 매크로, 예전 .xls 형식은 지원하지 않습니다. 지원하지 않는 내용이 든 파일을 열면 노란 알림 줄로 알려 줍니다.</li>
+    <li data-l="en">Pivot tables, sparklines, structured table references, slicers, VBA macros and legacy .xls files are not supported. You are told when a file contains unsupported content.</li>
+    <li data-l="ko">중요한 문서는 원본을 따로 보관한 뒤 작업하세요.</li>
+    <li data-l="en">Keep a copy of important files before editing them.</li>
+  </ul>
+  <p class="note" data-l="ko">문의와 오류 제보: <b class="ckmail">sadwoo (at) naver.com</b></p>
+  <p class="note" data-l="en">Questions and bug reports: <b class="ckmail">sadwoo (at) naver.com</b></p>
+</section>
+
+<section>
+  <h2 data-l="ko">약관과 안내</h2><h2 data-l="en">Terms and notices</h2>
+  <ul>
+    <li data-l="ko">이 프로그램은 "있는 그대로" 제공됩니다. 설치 시 사용권 계약(EULA)에 동의해야 합니다. 개인용·업무용 모두 무료입니다.</li>
+    <li data-l="en">The software is provided "as is" and is free for personal and business use. You must accept the license agreement (EULA) during installation.</li>
+    <li data-l="ko">CivilKnight XML 은 Microsoft 와 관계없는 독립 프로그램입니다. Excel 은 Microsoft Corporation 의 상표입니다. .xlsx 는 공개 표준(ECMA-376 / ISO/IEC 29500) 형식입니다.</li>
+    <li data-l="en">CivilKnight XML is an independent program not affiliated with Microsoft. Excel is a trademark of Microsoft Corporation. .xlsx is an open standard format (ECMA-376 / ISO/IEC 29500).</li>
+    <li data-l="ko">AI 기능을 쓰면 요청과 관련 셀 내용이 Anthropic 으로 전송됩니다(쓰지 않으면 전송되지 않음). 다른 사람이 만든 문서의 C# 스크립트는 켤지 먼저 묻습니다. 오픈 소스 고지는 설치 폴더의 THIRD-PARTY-NOTICES.txt 에 있습니다.</li>
+    <li data-l="en">When you use the AI features, your request and related cell contents are sent to Anthropic (nothing is sent otherwise). C# scripts in other people's files only run after you allow them. Open-source notices are in THIRD-PARTY-NOTICES.txt in the install folder.</li>
+  </ul>
+</section>
+
+<footer>© CivilKnight · <span data-l="ko">이 페이지는 프로그램이 업데이트될 때마다 갱신됩니다.</span><span data-l="en">This page is updated whenever the program is updated.</span></footer>
+</div></main>
+
+<script>
+function setLang(l){document.body.className=l;document.documentElement.lang=l;
+  document.getElementById('bko').className=l==='ko'?'on':'';document.getElementById('ben').className=l==='en'?'on':'';
+  try{localStorage.setItem('ck_lang',l)}catch(e){}}
+(function(){var l;try{l=localStorage.getItem('ck_lang')}catch(e){}
+  if(!l){l=(navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en'}
+  setLang(l)})();
+</script>
+<script>
+// 이메일 주소를 글자 그대로 적지 않고 열 때 조립한다(스팸 수집 프로그램 완화용)
+(function(){var u=['sad','woo'].join(''),d=['na','ver','.com'].join(''),m=u+'@'+d;
+  var e=document.querySelectorAll('.ckmail');
+  for(var i=0;i<e.length;i++){e[i].innerHTML='<a href="mailto:'+m+'">'+m+'</a>';}})();
+</script>
+</body>
+</html>
