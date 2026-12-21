@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CivilKnight Drawing - 무료 CAD / Free CAD for Windows</title>
+<meta name="description" content="CivilKnight Drawing: a free Windows CAD program to open, draw, edit and save .dwg/.dxf drawing files. .dwg/.dxf 도면 파일을 편집하는 무료 CAD(Windows). Under active development.">
+<style>
+  :root{--navy:#12303f;--accent:#e08a00;--bg:#f6f8fa;--card:#fff;--line:#dfe5ea;--txt:#1d2a33;--mut:#5b6b77}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Malgun Gothic",system-ui,sans-serif;color:var(--txt);background:var(--bg);line-height:1.65}
+  header{background:var(--navy);color:#fff;padding:28px 20px 22px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px}
+  header .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  header img{width:72px;height:72px;background:#fff;border-radius:8px;padding:4px}
+  h1{margin:0;font-size:1.7rem} header p{margin:.2rem 0 0;color:#cfe0ea}
+  header a{color:#cfe0ea}
+  .lang{margin-left:auto;display:flex;gap:6px}
+  .lang button{border:1px solid #6b8a9a;background:transparent;color:#fff;padding:5px 12px;border-radius:14px;cursor:pointer}
+  .lang button.on{background:#fff;color:var(--navy);font-weight:600}
+  .beta{background:#fff4dc;border-bottom:2px solid var(--accent);padding:12px 0;font-size:.97rem}
+  main{padding:22px 0 50px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:16px 0}
+  h2{margin:.1rem 0 .6rem;font-size:1.25rem;color:var(--navy)}
+  ul{margin:.3rem 0 .3rem 1.1rem;padding:0} li{margin:.2rem 0}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:8px;margin:6px 8px 6px 0}
+  .btn.alt{background:var(--navy)}
+  .note{color:var(--mut);font-size:.92rem}
+  .shots{display:flex;gap:10px;flex-wrap:wrap} .shots img{width:calc(33.3% - 7px);min-width:220px;border:1px solid var(--line);border-radius:6px;background:#222}
+  table{border-collapse:collapse;width:100%;font-size:.95rem} td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top} th{background:#eef3f6}
+  footer{color:var(--mut);font-size:.88rem;padding:10px 0 40px}
+  [data-l]{display:none} body.ko [data-l="ko"], body.en [data-l="en"]{display:block}
+  body.ko span[data-l="ko"], body.en span[data-l="en"], body.ko a[data-l="ko"], body.en a[data-l="en"]{display:inline-block}
+  body.ko li[data-l="ko"], body.en li[data-l="en"]{display:list-item}
+  code{background:#eef3f6;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body class="ko">
+<header>
+  <div class="wrap">
+    <img src="CK_Drawing.png" alt="CK Drawing">
+    <div>
+      <h1>CivilKnight Drawing</h1>
+      <p data-l="ko">.dwg/.dxf 도면 파일을 열고, 그리고, 고치고, 저장하는 무료 CAD (Windows)</p>
+      <p data-l="en">A free CAD program to open, draw, edit and save .dwg/.dxf drawing files (Windows)</p>
+      <p><a href="../" data-l="ko">← CivilKnight 홈</a><a href="../" data-l="en">← CivilKnight home</a></p>
+    </div>
+    <div class="lang"><button id="bko" class="on" onclick="setLang('ko')">한국어</button><button id="ben" onclick="setLang('en')">English</button></div>
+  </div>
+</header>
+
+<div class="beta"><div class="wrap">
+  <div data-l="ko"><b>⚠ 개발 중인 프로그램입니다.</b> 기능이 계속 추가·수정되고 있습니다. 중요한 도면은 <b>원본을 따로 보관</b>한 뒤 작업하고, 저장한 도면은 사용하시는 다른 CAD 에서도 한 번 열어 확인하세요.</div>
+  <div data-l="en"><b>⚠ Work in progress.</b> Features are still being added and changed. <b>Keep a copy of the original</b> before editing important drawings, and check saved files in the CAD program you normally use.</div>
+</div></div>
+
+<main><div class="wrap">
+
+<section>
+  <h2 data-l="ko">다운로드</h2><h2 data-l="en">Download</h2>
+  <p>
+    <a class="btn" href="https://github.com/civilknight/civilknight.github.io/releases/download/drawing-v1.0.9/CivilKnightDrawing-Setup-1.0.9.exe">⬇ <span data-l="ko">설치 파일 받기 (Windows, 약 8.2 MB)</span><span data-l="en">Download installer (Windows, ~8.2 MB)</span></a>
+    <a class="btn alt" href="manual_ko.html" data-l="ko">📖 사용설명서</a><a class="btn alt" href="manual_en.html" data-l="en">📖 User manual</a>
+    <a class="btn alt" href="commands.html">⌨ <span data-l="ko">명령 레퍼런스</span><span data-l="en">Command reference (Korean)</span></a>
+  </p>
+  <ul>
+    <li data-l="ko"><b>현재 버전</b>: 1.0.9 (2026-12-21, 초기 버전) · SHA-256 <code style="word-break:break-all">10E75966A2A0C9A895A055AFF435AA77F5CEE73A0110FB341C8B9E6770B73729</code></li>
+    <li data-l="en"><b>Current version</b>: 1.0.9 (2026-12-21, early version) · SHA-256 <code style="word-break:break-all">10E75966A2A0C9A895A055AFF435AA77F5CEE73A0110FB341C8B9E6770B73729</code></li>
+    <li data-l="ko"><b>필요 사양</b>: Windows 10/11 64비트, <a href="https://dotnet.microsoft.com/download/dotnet/8.0">.NET 8 Desktop Runtime (x64)</a> (없으면 설치 프로그램이 알려 줍니다).</li>
+    <li data-l="en"><b>Requirements</b>: Windows 10/11 64-bit and the <a href="https://dotnet.microsoft.com/download/dotnet/8.0">.NET 8 Desktop Runtime (x64)</a> (the installer tells you if it is missing).</li>
+    <li data-l="ko">설치 파일에 아직 코드 서명이 없어 Windows 가 <b>"PC 보호"</b> 경고를 띄울 수 있습니다. 이 페이지에서 받았다면 "추가 정보 → 실행"을 누르세요.</li>
+    <li data-l="en">Windows may show a <b>"Windows protected your PC"</b> warning because the installer is not code-signed yet. If you downloaded it from this page, choose "More info → Run anyway".</li>
+  </ul>
+</section>
+
+<section>
+  <h2 data-l="ko">어떤 프로그램인가요?</h2><h2 data-l="en">What is it?</h2>
+  <ul>
+    <li data-l="ko">.dwg(R13~2018 형식)·.dxf 파일 읽기/쓰기, 한글 레이어·문자 보존</li>
+    <li data-l="en">.dwg (R13-2018 formats) / .dxf file read and write, Korean layer names and text preserved</li>
+    <li data-l="ko">익숙한 명령 이름·별칭·명령줄 흐름 (LINE, TRIM, OFFSET, HATCH, DIM, PLOT …, 명령 90개)</li>
+    <li data-l="en">Familiar command names, aliases and command-line flow (LINE, TRIM, OFFSET, HATCH, DIM, PLOT …, 90 commands)</li>
+    <li data-l="ko">2D 그리기·수정·문자·치수·해치·블록(속성)·외부 참조(XREF)·이미지, 객체 스냅</li>
+    <li data-l="en">2D drawing and editing, text, dimensions, hatches, blocks with attributes, external references (XREF), images, object snaps</li>
+    <li data-l="ko">3D 솔리드(돌출·회전·스윕·자르기)와 <b>단면도</b>, STL/OBJ 내보내기, 궤도·숨은선·음영 보기</li>
+    <li data-l="en">3D solids (extrude, revolve, sweep, slice) and <b>section drawings</b>, STL/OBJ export, orbit / hidden-line / shaded views</li>
+    <li data-l="ko">출력(PLOT): 프린터·PDF·PNG, 축척·용지·영역·미리보기</li>
+    <li data-l="en">Plotting: printers, PDF and PNG with scale, paper, area and preview</li>
+    <li data-l="ko"><b>큰 도면</b>: 객체 50만 개 이상 도면도 열고 확대·선택·편집 가능(열기는 백그라운드에서 진행)</li>
+    <li data-l="en"><b>Large drawings</b>: drawings with 500,000+ objects open and stay workable (zoom, select, edit); opening runs in the background</li>
+    <li data-l="ko">AI 탭(자연어로 도면 편집)과 AI 명령어 스튜디오 — 본인의 Anthropic 계정으로 사용(선택 사항)</li>
+    <li data-l="en">AI tab (edit drawings in natural language) and AI Command Studio — uses your own Anthropic account (optional)</li>
+  </ul>
+  <div class="shots">
+    <img src="shot_basic.png" alt="basic shapes">
+    <img src="shot_hatch.png" alt="blocks and hatches">
+    <img src="shot_3d.png" alt="3D extrude and section">
+  </div>
+  <p class="note" data-l="ko">설치하면 예제 도면 6개와 명령어 스튜디오 예제 10개가 함께 들어갑니다(시작 메뉴 또는 설치 폴더의 Examples).</p>
+  <p class="note" data-l="en">Six example drawings and ten Command Studio examples are installed with the program (Examples folder).</p>
+</section>
+
+<section>
+  <h2 data-l="ko">CivilKnight Sheet · 3D FEM 과 연결</h2><h2 data-l="en">Works with CivilKnight Sheet and 3D FEM</h2>
+  <p data-l="ko"><code>XMLTABLE</code> 명령으로 <a href="../sheet/">CivilKnight Sheet</a> 의 표(.xlsx 범위)를 도면에 넣습니다. 표를 더블클릭해 Sheet 에서 고치고 저장하면 도면 표가 바뀝니다. 3D FEM 성과물 도면(dxf)을 외부 참조로 붙여 두면 원본이 바뀔 때 다시 로드합니다.</p>
+  <p data-l="en">The <code>XMLTABLE</code> command places a <a href="../sheet/">CivilKnight Sheet</a> table (.xlsx range) in the drawing. Double-click it, edit in Sheet and save, and the drawing table updates. 3D FEM output drawings (dxf) attached as xrefs reload when their files change.</p>
+  <p><a class="btn alt" href="../sheet/">▦ CivilKnight Sheet</a></p>
+</section>
+
+<section>
+  <h2 data-l="ko">변경 내역</h2><h2 data-l="en">Changelog</h2>
+  <div data-l="ko"><table>
+    <tr><th>버전</th><th>날짜</th><th>내용</th></tr>
+    <tr><td>1.0.9</td><td>2026-12-21</td><td>프로그램 이름을 <b>CivilKnight Drawing</b> 으로 바꿈(새 아이콘). 예전 이름으로 설치해 쓰던 설정·단축키·사용자 명령·글꼴은 처음 실행할 때 자동으로 옮겨집니다. LISP(.lsp) 내보내기·스크립트·파일 형식 이름 등 화면 문구 정리.</td></tr>
+    <tr><td>1.0.8</td><td>2026-12-20</td><td><b>CivilKnight XML 연결 표</b>: <code>XMLTABLE</code>(XT) 로 xlsx 범위를 표로 삽입, 더블클릭하면 CivilKnight XML 에서 열림, 저장하면 도면 표 자동 갱신(<code>XMLTABLEUPDATE</code>, <code>XMLTABLEOPEN</code>). 외부 참조 도면·이미지 원본이 바뀌면 자동 다시 로드. CivilKnight 3D FEM 성과물과 연결해 모델 수정이 도면까지 이어지도록 준비.</td></tr>
+    <tr><td>1.0.7</td><td>2026-12-19</td><td>화면 언어 선택(옵션 > 언어): 한국어·영어 내장, 그 밖의 언어는 AI 로 번역 팩을 만들거나 팩 파일을 불러와 사용(Windows 가 아는 모든 언어). 상단에 CivilKnight 3D FEM 받기 버튼, 후원(Buy Me a Coffee) 버튼, 초기 버전 표시와 프로그램 정보 창. AI 명령어 스튜디오를 연 채 캔버스 작업 가능, 실행·예제·AI 버튼을 스튜디오 위쪽으로.</td></tr>
+    <tr><td>1.0.6</td><td>2026-12-19</td><td>스튜디오에서 만든 순서를 리습처럼 쓰기: [명령으로 저장]으로 명령어·단축키 등록(켤 때마다 자동 등록, 팀 공유 폴더 가능), APPLOAD 관리 창(실행·편집·불러오기 .ckmacro.json/.scr·삭제), LISP(.lsp) 내보내기, AI 학습 예제에서 뺄 수 있음.</td></tr>
+    <tr><td>1.0.5</td><td>2026-12-19</td><td>신축(STRETCH, S) 명령 추가. AI 명령어 스튜디오 화면 개편: 왼쪽 명령 팔레트에서 끌어서 놓기, 단계마다 입력값과 그 뜻(중심점·반지름 등) 표시, 단계별 재생, 예제 불러오기 창으로 정리, 매개변수 표 대신 "기준점 묻기" 체크 하나, 미리보기 선택이 빈 곳 클릭·Esc 로 해제.</td></tr>
+    <tr><td>1.0.4</td><td>2026-12-19</td><td>명령어 스튜디오 예제를 명령어·단축키로 등록해 바로 실행(기준점 클릭, U 한 번에 되돌림), 예전 매크로보다 약 7배 빠름. 외관조사·교량 예제 10개. 큰 도면에서 치수(DIM) 뒤 멈춤 해결(3초 → 0.02초). 중복 버튼·메뉴 정리.</td></tr>
+    <tr><td>1.0.3</td><td>2026-12-19</td><td>AI 연결 설정: Claude·OpenAI·Gemini·원격 서버(Ollama 등)·무료 내장 Meta Llama 3.2. 공급자별 안내 파일(CLAUDE.md·AGENTS.md·GEMINI.md 등)로 AI 가 프로그램 구성을 읽음. 명령어 스튜디오 예제로 Llama 3.2 파인튜닝. 도구 막대 정리.</td></tr>
+    <tr><td>1.0.2</td><td>2026-12-19</td><td>아주 큰 도면(객체 50만 개 이상)도 열고 작업 가능: 공간 색인으로 선택·스냅·확대가 빨라짐, 메모리 약 1/6, 열기 진행 창(화면 멈춤 없음), 무거운 도면에서 부드러운 휠 확대/이동. 좌표가 깨진 객체가 있으면 건너뛰고 알림(화면이 깨지던 문제).</td></tr>
+    <tr><td>1.0.1</td><td>2026-12-19</td><td>새 출력(PLOT) 대화상자: 프린터·용지·축척·영역·간격띄우기·미리보기, 설정 저장.</td></tr>
+    <tr><td>1.0.0</td><td>2026-12-18</td><td>첫 공개 베타.</td></tr>
+  </table></div>
+  <div data-l="en"><table>
+    <tr><th>Version</th><th>Date</th><th>Notes</th></tr>
+    <tr><td>1.0.9</td><td>2026-12-21</td><td>The program is now called <b>CivilKnight Drawing</b> (new icon). Settings, shortcuts, user commands and fonts from the previous name are moved over automatically on first start. Wording cleanup for LISP (.lsp) export, scripts and file format names.</td></tr>
+    <tr><td>1.0.8</td><td>2026-12-20</td><td><b>CivilKnight XML linked tables</b>: insert an xlsx range as a table with <code>XMLTABLE</code> (XT); double-click to open it in CivilKnight XML; the table updates when the workbook is saved (<code>XMLTABLEUPDATE</code>, <code>XMLTABLEOPEN</code>). External reference drawings and images reload automatically when their files change. Groundwork for CivilKnight 3D FEM outputs flowing through to drawings.</td></tr>
+    <tr><td>1.0.7</td><td>2026-12-19</td><td>Display language (Options > Language): Korean and English built in; any other language via an AI-made language pack or a pack file (every language Windows knows). Top-bar buttons to get CivilKnight 3D FEM, donate (Buy Me a Coffee), early-version label and an About window. The AI Command Studio can stay open while you work on the canvas; run, example and AI buttons moved to the top of the studio.</td></tr>
+    <tr><td>1.0.6</td><td>2026-12-19</td><td>Use studio sequences like LISP routines: [Save as command] registers a command name and shortcut (loaded at every start, shareable folder), an APPLOAD manager (run, edit, load .ckmacro.json/.scr, delete), LISP (.lsp) export, and an option to keep a command out of AI training.</td></tr>
+    <tr><td>1.0.5</td><td>2026-12-19</td><td>New STRETCH (S) command. Redesigned Command Studio: drag commands from a palette, each step shows its inputs and what they mean (center, radius…), step-by-step playback, an examples dialog, one "ask for base point" checkbox instead of the parameter table, and the preview selection clears on an empty click or Esc.</td></tr>
+    <tr><td>1.0.4</td><td>2026-12-19</td><td>Command Studio examples become commands with shortcuts (click a base point, one U undoes it), about 7× faster than the old macros. Ten inspection and bridge examples. No more pause after DIM on large drawings (3 s → 0.02 s). Duplicate buttons and menus removed.</td></tr>
+    <tr><td>1.0.3</td><td>2026-12-19</td><td>AI connection settings: Claude, OpenAI, Gemini, a remote server (Ollama etc.) and a free built-in Meta Llama 3.2. Per-provider guide files (CLAUDE.md, AGENTS.md, GEMINI.md …) tell the AI how the program works. Fine-tune Llama 3.2 with Command Studio examples. Tidier toolbar.</td></tr>
+    <tr><td>1.0.2</td><td>2026-12-19</td><td>Very large drawings (500,000+ objects) open and stay workable: spatial index for fast selection, snapping and zoom, about 1/6 of the memory, progress window while opening (no freezing), smooth wheel zoom and pan on heavy drawings. Objects with broken coordinates are skipped and reported (previously the view broke).</td></tr>
+    <tr><td>1.0.1</td><td>2026-12-19</td><td>New PLOT dialog: printer, paper, scale, area, offset, preview, saved settings.</td></tr>
+    <tr><td>1.0.0</td><td>2026-12-18</td><td>First public beta.</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2 data-l="ko">후원 / 연락</h2><h2 data-l="en">Support and contact</h2>
+  <p data-l="ko">이 프로그램은 무료입니다. 도움이 되었다면 개발을 후원해 주세요. 후원은 자발적이며 후원 여부와 관계없이 모든 기능을 똑같이 쓸 수 있습니다.</p>
+  <p data-l="en">The program is free. If it helps you, you can support development. Donations are voluntary and every feature stays available either way.</p>
+  <p><a class="btn" href="https://buymeacoffee.com/civilknight">☕ Buy Me a Coffee</a></p>
+  <p class="note" data-l="ko">문의·버그 신고: <b class="ckmail">sadwoo (at) naver.com</b></p>
+  <p class="note" data-l="en">Questions and bug reports: <b class="ckmail">sadwoo (at) naver.com</b></p>
+</section>
+
+<section>
+  <h2 data-l="ko">약관과 안내</h2><h2 data-l="en">Terms and notices</h2>
+  <ul>
+    <li data-l="ko">이 프로그램은 "있는 그대로" 제공됩니다. 설치 시 사용권 계약(EULA)에 동의해야 합니다.</li>
+    <li data-l="en">The software is provided "as is". You must accept the license agreement (EULA) during installation.</li>
+    <li data-l="ko">이 페이지와 프로그램에 나오는 다른 회사의 제품 이름과 파일 형식 이름(예: DWG, DXF, IFC, Revit)은 각 소유자의 상표일 수 있으며, 파일 호환을 설명하기 위해서만 씁니다. CivilKnight Drawing 은 그 회사들과 관련이 없고, 그들이 보증하거나 승인한 제품이 아닙니다.</li>
+    <li data-l="en">Other companies' product names and file format names on this page and in the program (for example DWG, DXF, IFC, Revit) may be trademarks of their respective owners and are used only to describe file compatibility. CivilKnight Drawing is not affiliated with, endorsed or approved by those companies.</li>
+    <li data-l="ko">AI 기능을 쓰면 요청과 도면 정보가 Anthropic 으로 전송됩니다(쓰지 않으면 전송되지 않음). 오픈 소스 구성 요소 고지는 설치 폴더의 THIRD-PARTY-NOTICES.txt 에 있습니다(ACadSharp, MIT).</li>
+    <li data-l="en">When you use the AI features, your requests and drawing information are sent to Anthropic (nothing is sent otherwise). Open-source notices are in THIRD-PARTY-NOTICES.txt in the install folder (ACadSharp, MIT).</li>
+  </ul>
+</section>
+
+<footer>© CivilKnight · <span data-l="ko">이 페이지는 프로그램이 업데이트될 때마다 갱신됩니다.</span><span data-l="en">This page is updated whenever the program is updated.</span></footer>
+</div></main>
+
+<script>
+function setLang(l){document.body.className=l;document.documentElement.lang=l;
+  document.getElementById('bko').className=l==='ko'?'on':'';document.getElementById('ben').className=l==='en'?'on':'';
+  try{localStorage.setItem('ck_lang',l)}catch(e){}}
+(function(){var l;try{l=localStorage.getItem('ck_lang')}catch(e){}
+  if(!l){l=(navigator.language||'').toLowerCase().indexOf('ko')===0?'ko':'en'}
+  setLang(l)})();
+</script>
+<script>
+// 이메일 주소를 글자 그대로 적지 않고 열 때 조립한다(스팸 수집 프로그램 완화용)
+(function(){var u=['sad','woo'].join(''),d=['na','ver','.com'].join(''),m=u+'@'+d;
+  var e=document.querySelectorAll('.ckmail');
+  for(var i=0;i<e.length;i++){e[i].innerHTML='<a href="mailto:'+m+'">'+m+'</a>';}})();
+</script>
+</body>
+</html>
