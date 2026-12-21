@@ -88,18 +88,18 @@
 </section>
 
 <section>
-  <h2 data-l="ko">함께 쓰는 프로그램: CivilKnight DWG</h2><h2 data-l="en">Companion program: CivilKnight DWG</h2>
-  <p data-l="ko">DWG/DXF 도면을 열고, 그리고, 고치고, 저장하는 무료 CAD 입니다(초기 버전). 큰 도면(객체 50만 개 이상)도 열고 작업할 수 있습니다.</p>
-  <p data-l="en">A free CAD program (early version) to open, draw, edit and save DWG/DXF drawings, including very large ones (500,000+ objects).</p>
-  <p><a class="btn alt" href="dwg/">✏ <span data-l="ko">CivilKnight DWG 보기</span><span data-l="en">Go to CivilKnight DWG</span></a></p>
+  <h2 data-l="ko">함께 쓰는 프로그램: CivilKnight Drawing</h2><h2 data-l="en">Companion program: CivilKnight Drawing</h2>
+  <p data-l="ko">.dwg/.dxf 도면 파일을 열고, 그리고, 고치고, 저장하는 무료 CAD 입니다(초기 버전). 큰 도면(객체 50만 개 이상)도 열고 작업할 수 있습니다.</p>
+  <p data-l="en">A free CAD program (early version) to open, draw, edit and save .dwg/.dxf drawing files, including very large ones (500,000+ objects).</p>
+  <p><a class="btn alt" href="drawing/">✏ <span data-l="ko">CivilKnight Drawing 보기</span><span data-l="en">Go to CivilKnight Drawing</span></a></p>
 </section>
 
 <section>
   <h2 data-l="ko">함께 쓰는 프로그램: CivilKnight XML</h2><h2 data-l="en">Companion program: CivilKnight XML</h2>
   <p data-l="ko">.xlsx 문서를 열고 저장하는 무료 스프레드시트입니다. 수식으로 부족한 계산은 C# 스크립트로, 만들기 번거로운 함수는 AI 에게 맡길 수 있습니다.</p>
   <p data-l="en">A free spreadsheet that opens and saves .xlsx files. Write C# scripts for calculations formulas can't handle, or ask the AI to build a function.</p>
-  <p data-l="ko"><b>세 프로그램 연결</b>: 3D FEM 성과물(계산서·도면·수량·해석 결과) → XML 계산서(외부 링크) → DWG 도면(XML 표, 외부 참조). 모델을 고치면 계산서와 도면이 따라 바뀌도록 연결할 수 있습니다. 3D FEM 1.0.0.19 부터 파일 메뉴의 "Linked Outputs (성과물 자동 갱신)" 으로 켭니다.</p>
-  <p data-l="en"><b>All three together</b>: 3D FEM outputs (report, drawing, quantities, results) → XML calculation sheet (external links) → DWG drawing (XML tables, xrefs). Change the model and the sheet and drawing can follow. In 3D FEM 1.0.0.19 or later, turn it on with File > "Linked Outputs".</p>
+  <p data-l="ko"><b>세 프로그램 연결</b>: 3D FEM 성과물(계산서·도면·수량·해석 결과) → XML 계산서(외부 링크) → CivilKnight Drawing 도면(XML 표, 외부 참조). 모델을 고치면 계산서와 도면이 따라 바뀌도록 연결할 수 있습니다. 3D FEM 1.0.0.19 부터 파일 메뉴의 "Linked Outputs (성과물 자동 갱신)" 으로 켭니다.</p>
+  <p data-l="en"><b>All three together</b>: 3D FEM outputs (report, drawing, quantities, results) → XML calculation sheet (external links) → CivilKnight Drawing (XML tables, xrefs). Change the model and the sheet and drawing can follow. In 3D FEM 1.0.0.19 or later, turn it on with File > "Linked Outputs".</p>
   <p><a class="btn alt" href="xml/">▦ <span data-l="ko">CivilKnight XML 보기</span><span data-l="en">Go to CivilKnight XML</span></a></p>
 </section>
 
@@ -139,12 +139,12 @@
   <h2 data-l="ko">변경 내역</h2><h2 data-l="en">Changelog</h2>
   <div data-l="ko"><table>
     <tr><th>버전</th><th>날짜</th><th>내용</th></tr>
-    <tr><td>1.0.0.19</td><td>2026-12-20</td><td><b>성과물 자동 갱신</b>(파일 > Linked Outputs): 모델을 저장하면 계산서·도면·수량·해석 결과 파일을 같은 이름으로 다시 만들어 CivilKnight XML·DWG 와 연결. 검증 예제 포함, 사용 매뉴얼 단추, 큰 모델에서 메모리 사용과 명령 처리 속도 개선.</td></tr>
+    <tr><td>1.0.0.19</td><td>2026-12-20</td><td><b>성과물 자동 갱신</b>(파일 > Linked Outputs): 모델을 저장하면 계산서·도면·수량·해석 결과 파일을 같은 이름으로 다시 만들어 CivilKnight XML·Drawing 과 연결. 검증 예제 포함, 사용 매뉴얼 단추, 큰 모델에서 메모리 사용과 명령 처리 속도 개선.</td></tr>
     <tr><td>1.0.0.17</td><td>2026-12-11</td><td>첫 공개 베타. 단계별 튜토리얼, 사용설명서, 후원 링크, 해석 결과 책임 안내 추가.</td></tr>
   </table></div>
   <div data-l="en"><table>
     <tr><th>Version</th><th>Date</th><th>Notes</th></tr>
-    <tr><td>1.0.0.19</td><td>2026-12-20</td><td><b>Linked outputs</b> (File > Linked Outputs): saving the model regenerates the report, drawing, quantity and analysis-result files under the same names, for use with CivilKnight XML and DWG. Verification examples included, user-manual button, lower memory use and faster command processing on large models.</td></tr>
+    <tr><td>1.0.0.19</td><td>2026-12-20</td><td><b>Linked outputs</b> (File > Linked Outputs): saving the model regenerates the report, drawing, quantity and analysis-result files under the same names, for use with CivilKnight XML and Drawing. Verification examples included, user-manual button, lower memory use and faster command processing on large models.</td></tr>
     <tr><td>1.0.0.17</td><td>2026-12-11</td><td>First public beta: step-by-step tutorial, user manual, support link, responsibility notice for analysis results.</td></tr>
   </table></div>
 </section>
