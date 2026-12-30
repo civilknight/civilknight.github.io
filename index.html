@@ -59,11 +59,11 @@
 <section>
   <h2 data-l="ko">다운로드</h2><h2 data-l="en">Download</h2>
   <p>
-    <a class="btn" href="https://github.com/civilknight/civilknight.github.io/releases/download/v1.0.0.23/CivilKnight3DFEM-Setup-1.0.0.23.exe" id="dl">⬇ <span data-l="ko">설치 파일 받기 (Windows, 약 19 MB)</span><span data-l="en">Download installer (Windows, ~19 MB)</span></a>
+    <a class="btn" href="https://github.com/civilknight/civilknight.github.io/releases/download/v1.0.0.24/CivilKnight3DFEM-Setup-1.0.0.24.exe" id="dl">⬇ <span data-l="ko">설치 파일 받기 (Windows, 약 19 MB)</span><span data-l="en">Download installer (Windows, ~19 MB)</span></a>
     <a class="btn alt" href="manual_ko.html" data-l="ko">사용설명서</a><a class="btn alt" href="manual_en.html" data-l="en">User manual</a>
   </p>
-  <p class="note" data-l="ko">현재 버전: <b>1.0.0.23</b> (2026-12-29) · 무료 · 외부 광고 없음(개발자의 다른 앱을 소개하는 하단의 작은 배너는 설정에서 끌 수 있습니다)</p>
-  <p class="note" data-l="en">Current version: <b>1.0.0.23</b> (2026-12-29) · Free · no third-party ads (a small bar at the bottom lists other apps by the developer and can be switched off in Settings)</p>
+  <p class="note" data-l="ko">현재 버전: <b>1.0.0.24</b> (2026-12-30) · 무료 · 외부 광고 없음(개발자의 다른 앱을 소개하는 하단의 작은 배너는 설정에서 끌 수 있습니다)</p>
+  <p class="note" data-l="en">Current version: <b>1.0.0.24</b> (2026-12-30) · Free · no third-party ads (a small bar at the bottom lists other apps by the developer and can be switched off in Settings)</p>
   <ul>
     <li data-l="ko"><b>필요 사양</b>: Windows 10/11 64비트, <a href="https://dotnet.microsoft.com/download/dotnet/8.0">.NET 8 Desktop Runtime (x64)</a>. 큰 모델은 메모리(16 GB 이상 권장)와 시간이 많이 듭니다.</li>
     <li data-l="en"><b>Requirements</b>: Windows 10/11 64-bit and the <a href="https://dotnet.microsoft.com/download/dotnet/8.0">.NET 8 Desktop Runtime (x64)</a>. Large models need a lot of memory (16 GB+ recommended) and time.</li>
@@ -161,6 +161,7 @@
   <h2 data-l="ko">변경 내역</h2><h2 data-l="en">Changelog</h2>
   <div data-l="ko"><table>
     <tr><th>버전</th><th>날짜</th><th>내용</th></tr>
+    <tr><td>1.0.0.24</td><td>2026-12-30</td><td>암반 절리(불연속면) 경계조건 추가(Boundary &gt; Joint): 솔리드 격자를 절리면으로 나누고 Coulomb 접합면과 강도감소 안전율을 계산(미소변위 범위, 블록 낙하·큰 미끄러짐은 모사하지 않음). 절리 예제 4개. 3D FEM·Sheet 공통 모델 파일 메뉴 추가(Sheet 쪽 기능은 아직 공개 전). 명령 내보내기에 단위 설정 포함. 설명서와 명령 목록 갱신.</td></tr>
     <tr><td>1.0.0.23</td><td>2026-12-29</td><td>예제 이름을 제조사·건물 이름 대신 규모로 표기(풍력터빈 3·8·10 MW급, 828 m·555 m 타워). LNG 탱크 2D 예제의 벽 높이 변경. 정보 창에 오픈소스 라이선스 추가. 예제 묶음도 같은 내용으로 갱신.</td></tr>
     <tr><td>1.0.0.22</td><td>2026-12-28</td><td>하단 띠를 PC 앱(CivilKnight Drawing, Sheet)과 Mobile 앱으로 나눔. 연결 프로그램 이름을 CivilKnight Sheet 로 표기. 아이콘 글자를 CK 3D FEM 으로 변경.</td></tr>
     <tr><td>1.0.0.21</td><td>2026-12-28</td><td>프로그램 안의 후원 단추를 없애고 개발자의 다른 앱 소개 띠로 교체(설정에서 끌 수 있음). <b>Midas MCT 내보내기 수정</b>(질량만 있는 절점의 0 하중 오류, 고유치 해석 설정 누락). 결과 스텝 목록이 떠 있을 때의 CPU 사용 문제와 기본 예제 2개(Frame, 2D 축대칭 열해석) 수정.</td></tr>
@@ -170,6 +171,7 @@
   </table></div>
   <div data-l="en"><table>
     <tr><th>Version</th><th>Date</th><th>Notes</th></tr>
+    <tr><td>1.0.0.24</td><td>2026-12-30</td><td>Rock joints (discontinuities) added as a boundary condition (Boundary &gt; Joint): solid meshes are split along joint planes, with Coulomb interfaces and a strength-reduction safety factor (small displacements only; falling or large sliding of blocks is not simulated). Four joint examples. New common model file menu for 3D FEM and Sheet (the Sheet side is not published yet). Command export now includes units. Manual and command list updated.</td></tr>
     <tr><td>1.0.0.23</td><td>2026-12-29</td><td>Example models are now named by size instead of manufacturer or building names (3, 8 and 10 MW class wind turbines, 828 m and 555 m towers). Wall height changed in the LNG tank 2D example. Open source licenses added to the About window. The example downloads were updated to match.</td></tr>
     <tr><td>1.0.0.22</td><td>2026-12-28</td><td>The bottom bar now groups PC apps (CivilKnight Drawing, Sheet) and mobile apps. The companion spreadsheet is referred to as CivilKnight Sheet. New icon text: CK 3D FEM.</td></tr>
     <tr><td>1.0.0.21</td><td>2026-12-28</td><td>The donation button in the program is replaced by a small bar listing other apps by the developer (can be switched off in Settings). <b>Midas MCT export fixes</b> (import error from all-zero loads at mass-only nodes, missing eigenvalue settings). Fixed CPU use while a long result step list is shown, and two basic examples (Frame, 2D axisymmetric thermal).</td></tr>
