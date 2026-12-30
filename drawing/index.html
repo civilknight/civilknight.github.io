@@ -29,6 +29,8 @@
   .shots{display:flex;gap:10px;flex-wrap:wrap} .shots img{width:calc(33.3% - 7px);min-width:220px;border:1px solid var(--line);border-radius:6px;background:#222}
   table{border-collapse:collapse;width:100%;font-size:.95rem} td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top} th{background:#eef3f6}
   footer{color:var(--mut);font-size:.88rem;padding:10px 0 40px}
+  .support a{color:var(--mut)}
+  .support{font-size:.82rem;margin-top:6px}
   [data-l]{display:none} body.ko [data-l="ko"], body.en [data-l="en"]{display:block}
   body.ko span[data-l="ko"], body.en span[data-l="en"], body.ko a[data-l="ko"], body.en a[data-l="en"]{display:inline-block}
   body.ko li[data-l="ko"], body.en li[data-l="en"]{display:list-item}
@@ -104,6 +106,8 @@
   <h2 data-l="ko">CivilKnight Sheet · 3D FEM 과 연결</h2><h2 data-l="en">Works with CivilKnight Sheet and 3D FEM</h2>
   <p data-l="ko"><code>XMLTABLE</code> 명령으로 <a href="../sheet/">CivilKnight Sheet</a> 의 표(.xlsx 범위)를 도면에 넣습니다. 표를 더블클릭해 Sheet 에서 고치고 저장하면 도면 표가 바뀝니다. 3D FEM 성과물 도면(dxf)을 외부 참조로 붙여 두면 원본이 바뀔 때 다시 로드합니다.</p>
   <p data-l="en">The <code>XMLTABLE</code> command places a <a href="../sheet/">CivilKnight Sheet</a> table (.xlsx range) in the drawing. Double-click it, edit in Sheet and save, and the drawing table updates. 3D FEM output drawings (dxf) attached as xrefs reload when their files change.</p>
+  <p data-l="ko">CivilKnight 3D FEM, Sheet, Drawing 은 하나의 구조물 모델을 해석·표·도면으로 함께 보는 프로그램을 목표로 합니다.<br><b>지금 됩니다</b>: 3D FEM 모델을 저장하면 계산서·수량·결과 파일이 다시 만들어지고, 그 파일을 연결한 Sheet 표와 Drawing 도면이 따라 바뀝니다. Sheet 표를 고쳐 저장하면 Drawing 의 연결 표가 바뀝니다.<br><b>개발 중</b>: Sheet 의 값이나 Drawing 의 치수를 고치면 3D FEM 모델에 반영하는 양방향 수정, 충돌 확인, 변경 이력.</p>
+  <p data-l="en">CivilKnight 3D FEM, Sheet and Drawing aim to show one structural model as analysis, tables and drawings.<br><b>Available now</b>: saving the 3D FEM model regenerates its report, quantity and result files, and the Sheet tables and Drawing files linked to them follow. Editing and saving a Sheet table updates the linked table in Drawing.<br><b>In development</b>: two-way editing (changing a value in Sheet or a dimension in Drawing updates the 3D FEM model), conflict review and change history.</p>
   <p><a class="btn alt" href="../sheet/">▦ CivilKnight Sheet</a></p>
 </section>
 
@@ -138,10 +142,7 @@
 </section>
 
 <section>
-  <h2 data-l="ko">후원 / 연락</h2><h2 data-l="en">Support and contact</h2>
-  <p data-l="ko">이 프로그램은 무료입니다. 도움이 되었다면 개발을 후원해 주세요. 후원은 자발적이며 후원 여부와 관계없이 모든 기능을 똑같이 쓸 수 있습니다.</p>
-  <p data-l="en">The program is free. If it helps you, you can support development. Donations are voluntary and every feature stays available either way.</p>
-  <p><a class="btn" href="https://buymeacoffee.com/civilknight">☕ Buy Me a Coffee</a></p>
+  <h2 data-l="ko">연락</h2><h2 data-l="en">Contact</h2>
   <p class="note" data-l="ko">문의·버그 신고: <b class="ckmail">sadwoo (at) naver.com</b></p>
   <p class="note" data-l="en">Questions and bug reports: <b class="ckmail">sadwoo (at) naver.com</b></p>
 </section>
@@ -158,7 +159,9 @@
   </ul>
 </section>
 
-<footer>© CivilKnight · <span data-l="ko">이 페이지는 프로그램이 업데이트될 때마다 갱신됩니다.</span><span data-l="en">This page is updated whenever the program is updated.</span></footer>
+<footer>© CivilKnight · <span data-l="ko">이 페이지는 프로그램이 업데이트될 때마다 갱신됩니다.</span><span data-l="en">This page is updated whenever the program is updated.</span>
+  <div class="support" data-l="ko">후원(선택): <a href="https://buymeacoffee.com/civilknight">Buy Me a Coffee</a> · 후원 여부와 관계없이 모든 기능을 똑같이 쓸 수 있습니다.</div>
+  <div class="support" data-l="en">Support (optional): <a href="https://buymeacoffee.com/civilknight">Buy Me a Coffee</a> · Every feature works the same whether or not you donate.</div></footer>
 </div></main>
 
 <script>
